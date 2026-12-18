@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Curling 3D - Final</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div id="scoreBoard">0 - 0</div>
+    <div id="controls">Menu ↗️</div>
+
+    <script type="module">
+        import * as THREE from '../js/three.module.js';
+        import { GUI } from '../js/lil-gui.module.min.js';
+
+        // Objets restants en fichiers externes
+        import { Pierre } from '../js/Pierre.js';
+        import { Balai } from '../js/Balai.js';
+        import { Piste } from '../js/Piste.js';
+        import { calculertrajectoireG1 } from '../js/Trajectoire.js'; 
+
+        const COULEURS = {
+            fond: 0x111122,
+            lumiere: 0x606060,
+            equipeA: 0x00ff00,      // Verts
+            equipeB: 0xff00ff,      // Violets
+            balai: 0xFFD700         // Or
+        };
+
+        // --- 1. CLASSE MAISON (INTÉGRÉE ICI) ---
+        class Maison extends THREE.Group {
+            constructor() {
+                super();
+
+                // Les 4 cercles de la cible (Du plus grand au plus petit)
+                const anneaux = [
+                    { rayon: 2.0, couleur: 0x0000ff }, // Bleu (Extérieur)
+                    { rayon: 1.3, couleur: 0xffffff }, // Blanc
+                    { rayon: 0.6, couleur: 0xff0000 }, // Rouge
+                    { rayon: 0.2, couleur: 0xffffff }  // Centre
+                ];
+
+                anneaux.forEach((info, index) => {
+                    const geometry = new THREE.CircleGeometry(info.rayon, 64);
+                    const material = new THREE.MeshBasicMaterial({ color: info.couleur });
+                    const cercle = new THREE.Mesh(geometry, material);
+
+                    cercle.rotation.x = -Math.PI / 2; // À plat
+                    cercle.position.y = index * 0.001; // Légère hauteur pour éviter le clignotement
+
+                    this.add(cercle);
+                });
+            }
+        }
+
+        // --- 2. INITIALISATION ---
+        function demarrerScene() {
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(COULEURS.fond);
+            
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 35, 55);
+            camera.lookAt(0, 0, -5);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.body.appendChild(renderer.domElement);
+
+            const light = new THREE.DirectionalLight(0xffffff, 1);
+            light.position.set(5, 20, 10);
+            light.castShadow = true;
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(COULEURS.lumiere));
+
+            return { scene, camera, renderer };
+        }
+
+        // --- 3. GESTION JEU ---
+        class GestionJeu {
+            constructor(scene) {
+                this.pierres = [];
+                this.indexActuel = 0;
+                
+                for (let i = 0; i < 10; i++) {
+                    const couleur = (i % 2 === 0) ? COULEURS.equipeA : COULEURS.equipeB; 
+                    const p = new Pierre(couleur);
+                    p.scale.set(0.2, 0.2, 0.2);
+                    p.position.set(-4, 0.05, 15 + (i * 0.5));
+                    p.castShadow = true;
+                    p.userData = {
+                        estEnJeu: false,
+                        velocity: new THREE.Vector3(0, 0, 0),
+                        isMoving: false,
+                        nomEquipe: (i % 2 === 0) ? "VERTS" : "VIOLETS"
+                    };
+                    scene.add(p);       
+                    this.pierres.push(p); 
+                }
+            }
+
+            getProchainePierre() {
+                if (this.indexActuel >= this.pierres.length) return null;
+                return this.pierres[this.indexActuel];
+            }
+
+            passerTour() {
+                this.indexActuel++;
+                if (this.indexActuel >= this.pierres.length) return null;
+                return this.pierres[this.indexActuel];
+            }
+
+            estTermine() { return this.indexActuel >= this.pierres.length; }
+
+            verifierChocs() {
+                const seuil = 0.56;
+                for (let i = 0; i < this.pierres.length; i++) {
+                    for (let j = i + 1; j < this.pierres.length; j++) {
+                        const p1 = this.pierres[i];
+                        const p2 = this.pierres[j];
+                        if (p1.position.x < -3 || p2.position.x < -3) continue;
+
+                        const dx = p1.position.x - p2.position.x;
+                        const dz = p1.position.z - p2.position.z;
+                        const dist = Math.sqrt(dx*dx + dz*dz);
+
+                        if (dist < seuil) {
+                            const nx = dx / dist;
+                            const nz = dz / dist;
+                            const penetration = seuil - dist;
+                            p1.position.x += (nx * penetration) / 2;
+                            p1.position.z += (nz * penetration) / 2;
+                            p2.position.x -= (nx * penetration) / 2;
+                            p2.position.z -= (nz * penetration) / 2;
+
+                            const v1 = p1.userData.velocity;
+                            const v2 = p2.userData.velocity;
+                            const force = 0.05;
+                            p1.userData.isMoving = true; p2.userData.isMoving = true;
+                            p1.userData.estEnJeu = true; p2.userData.estEnJeu = true;
+
+                            if (v2.length() > v1.length()) {
+                                 p1.userData.velocity.add(new THREE.Vector3(nx*force, 0, nz*force));
+                                 p2.userData.velocity.multiplyScalar(0.5);
+                            } else {
+                                 p2.userData.velocity.add(new THREE.Vector3(-nx*force, 0, -nz*force));
+                                 p1.userData.velocity.multiplyScalar(0.5);
+                            }
+                        }
+                    }
+                }
+            }
+
+            compterPoints() {
+                const centre = new THREE.Vector3(0, 0, -20);
+                const liste = [];
+                this.pierres.forEach(p => {
+                    if (p.position.x > -3) { 
+                        const d = p.position.distanceTo(centre);
+                        if (d < 2.8) liste.push({ eq: p.userData.nomEquipe, dist: d });
+                    }
+                });
+
+                if (liste.length === 0) return "0 - 0";
+                liste.sort((a, b) => a.dist - b.dist);
+                
+                const winner = liste[0].eq;
+                let pts = 0;
+                for (let item of liste) {
+                    if (item.eq === winner) pts++; else break; 
+                }
+                return `${winner} : ${pts}`;
+            }
+        }
+
+        // --- 4. DÉMARRAGE ---
+        const { scene, camera, renderer } = demarrerScene();
+
+        const laPiste = new Piste();
+        laPiste.traverse((child) => {
+            if (child.isMesh) child.material.color.setHex(0x88CCFF); 
+        });
+        scene.add(laPiste);
+
+        // On utilise la classe Maison définie plus haut
+        const laMaison = new Maison();
+        laMaison.position.set(0, 0.01, -20);
+        scene.add(laMaison);
+
+        const balaiJeu = new Balai();
+        balaiJeu.position.set(3, 1, 10);
+        balaiJeu.traverse((child) => {
+            if (child.isMesh) child.material = new THREE.MeshPhongMaterial({ color: COULEURS.balai, shininess: 100 });
+        });
+        scene.add(balaiJeu);
+
+        const sessionJeu = new GestionJeu(scene);
+
+        let pierreLancee = null; 
+        let curvePath = null;
+        let progress = 0;
+        let modeTir = 'rectiligne';
+        let ligneVisee = null;
+
+        const params = {
+            type: 'Rectiligne',
+            courbure: 2.5,
+            lancer: function() { declencherTir(); }
+        };
+
+        const gui = new GUI();
+        if(gui.domElement) document.body.appendChild(gui.domElement);
+        gui.add(params, 'type', ['Rectiligne', 'Courbe']).name('Type de Tir').onChange(updateVisual);
+        gui.add(params, 'courbure', -5, 5).name('Effet (G1)').onChange(updateVisual);
+        gui.add(params, 'lancer').name('🔥 LANCER LA PIERRE');
+
+        function updateVisual() {
+            if (ligneVisee) scene.remove(ligneVisee);
+            const p = sessionJeu.getProchainePierre();
+            if (!p) return; 
+
+            const depart = new THREE.Vector3(0, 0.05, 15);
+            const matLigne = new THREE.LineBasicMaterial({ color: 0xffffff });
+            
+            let geometry;
+            if (params.type === 'Courbe') {
+                const path = calculertrajectoireG1(depart, params.courbure);
+                geometry = new THREE.BufferGeometry().setFromPoints(path.getPoints(50));
+            } else {
+                const points = [depart, new THREE.Vector3(0, 0.05, -20)];
+                geometry = new THREE.BufferGeometry().setFromPoints(points);
+            }
+            ligneVisee = new THREE.Line(geometry, matLigne);
+            scene.add(ligneVisee);
+        }
+
+        function declencherTir() {
+            const bouge = sessionJeu.pierres.some(p => p.userData.isMoving);
+            if (bouge || sessionJeu.estTermine()) return;
+
+            pierreLancee = sessionJeu.getProchainePierre();
+            if (pierreLancee) {
+                if (ligneVisee) { scene.remove(ligneVisee); ligneVisee = null; }
+                pierreLancee.position.set(0, 0.05, 15);
+                pierreLancee.userData.estEnJeu = true;
+                pierreLancee.userData.isMoving = true;
+                pierreLancee.userData.velocity.set(0,0,0);
+
+                if (params.type === 'Rectiligne') {
+                    modeTir = 'rectiligne';
+                    pierreLancee.userData.velocity.set(0, 0, -0.35);
+                } else {
+                    modeTir = 'courbe';
+                    curvePath = calculertrajectoireG1(pierreLancee.position, params.courbure);
+                    progress = 0;
+                }
+            }
+        }
+        
+        setTimeout(updateVisual, 100);
+
+        // --- 5. ANIMATION ---
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (pierreLancee && pierreLancee.userData.isMoving) {
+                balaiJeu.position.set(pierreLancee.position.x + Math.sin(Date.now()*0.02)*0.5, 0.5, pierreLancee.position.z - 1.5);
+                balaiJeu.rotation.set(0, 0, Math.PI/4);
+            } else {
+                balaiJeu.position.set(4, 1, 10);
+                balaiJeu.rotation.set(0,0,0);
+                balaiJeu.rotation.y += 0.02;
+            }
+
+            if (pierreLancee && pierreLancee.userData.isMoving) {
+                if (modeTir === 'courbe' && progress < 1) {
+                    progress += 0.005;
+                    pierreLancee.position.copy(curvePath.getPoint(progress));
+                    pierreLancee.rotation.y += 0.1;
+                    
+                    let crash = false;
+                    sessionJeu.pierres.forEach(p => {
+                         if (p !== pierreLancee && p.position.x > -3) {
+                             if (pierreLancee.position.distanceTo(p.position) < 0.56) crash = true;
+                         }
+                    });
+                    if (progress >= 1 || crash) {
+                        const tangent = curvePath.getTangent(progress);
+                        pierreLancee.userData.velocity.copy(tangent.normalize().multiplyScalar(0.35));
+                        modeTir = 'physique'; 
+                    }
+                }
+            }
+
+            let auMoinsUneBouge = false;
+            sessionJeu.pierres.forEach(p => {
+                const estGuidee = (p === pierreLancee && modeTir === 'courbe' && progress < 1);
+                if (p.userData.isMoving && !estGuidee) {
+                    auMoinsUneBouge = true;
+                    p.position.add(p.userData.velocity);
+                    p.rotation.y -= 0.05;
+                    p.userData.velocity.multiplyScalar(0.985); 
+
+                    if (Math.abs(p.position.x) > 4.5) {
+                        p.position.x = Math.sign(p.position.x) * 4.5;
+                        p.userData.velocity.x *= -0.5;
+                    }
+                    if (p.position.z < -24.5) {
+                        p.userData.velocity.set(0,0,0); p.userData.isMoving = false;
+                    }
+                    if (p.userData.velocity.length() < 0.001) {
+                        p.userData.velocity.set(0,0,0); p.userData.isMoving = false;
+                    }
+                }
+            });
+
+            sessionJeu.verifierChocs();
+
+            if (pierreLancee && !auMoinsUneBouge) {
+                if (modeTir === 'rectiligne' || (modeTir === 'courbe' && progress >= 1) || modeTir === 'physique') {
+                     const toutArrete = sessionJeu.pierres.every(p => !p.userData.isMoving);
+                     if (toutArrete) {
+                         const texte = sessionJeu.compterPoints();
+                         const div = document.getElementById('scoreBoard');
+                         if(div) {
+                            div.innerHTML = texte;
+                            div.classList.remove('updated');
+                            void div.offsetWidth; 
+                            div.classList.add('updated');
+
+                            if(texte.includes("VERTS")) div.style.borderTopColor = "#55ff55";
+                            else if(texte.includes("VIOLETS")) div.style.borderTopColor = "#ff55ff";
+                            else div.style.borderTopColor = "white";
+                         }
+
+                         if (pierreLancee === sessionJeu.getProchainePierre()) {
+                             const prochaine = sessionJeu.passerTour();
+                             if (prochaine) {
+                                 pierreLancee = null; 
+                                 updateVisual(); 
+                             } else {
+                                 pierreLancee = null;
+                                 if(div) {
+                                     div.innerHTML = "VICTOIRE<br>" + texte;
+                                     div.classList.add('fin-partie');
+                                 }
+                                 if(gui && gui.destroy) gui.destroy();
+                             }
+                         }
+                     }
+                }
+            }
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
