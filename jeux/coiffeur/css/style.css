@@ -1,0 +1,309 @@
+@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* ==========================================================
+   Studio Tondeuse (salon fictif, démo) – feuille de style
+   Site conçu par Sophia Mounoki – github.com/mounoki-sophia
+   ========================================================== */
+
+:root{
+  --chaux:#F3F5F7; --blanc:#FFFFFF; --cobalt:#1F3A5F; --cobalt-fonce:#152A45; --rouge:#C8323C;
+  --encre:#14182B; --nuit:#0F1424; --safran:#E8A33D; --gris:#5B6275; --ligne:#D9DEE7;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --texte:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--chaux);color:var(--encre);font:400 1.0625rem/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--safran);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+.sr{position:absolute;left:-9999px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0}
+h2{font-weight:900;font-size:clamp(2.4rem,5vw,3.6rem)}
+.chapo{color:var(--gris);max-width:60ch;margin:.75rem 0 2.5rem;font-size:1.125rem}
+
+/* Motif azulejo réutilisable */
+.azulejo{background-color:var(--cobalt);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F3F5F7' stroke-opacity='.85' stroke-width='2'%3E%3Cpath d='M32 7 L57 32 L32 57 L7 32 Z'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Cpath d='M0 0 Q16 16 0 32 M64 0 Q48 16 64 32 M0 64 Q16 48 0 32 M64 64 Q48 48 64 32'/%3E%3C/g%3E%3Cg fill='%23E8A33D'%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px}
+
+/* Bandeau d'infos */
+.bandeau{background:var(--nuit);color:#C9CEDB;font-size:.875rem}
+.bandeau .wrap{display:flex;justify-content:space-between;gap:1rem;padding-top:.5rem;padding-bottom:.5rem}
+.bandeau a{text-decoration:none;color:var(--blanc)}
+.bandeau .etat-mini b{color:var(--safran);font-weight:600}
+
+/* En-tête */
+header.site{position:sticky;top:0;z-index:20;background:rgba(243,245,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+header.site .wrap{display:flex;align-items:center;gap:2rem;height:76px}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo .tuile{width:42px;height:42px;border-radius:4px;flex:none}
+.logo img{height:54px;width:auto;display:block}
+footer.site .logo img{height:64px}
+.logo span{font:900 1.45rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.logo small{display:block;font:500 .75rem/1.2 var(--texte);color:var(--gris);text-transform:none;letter-spacing:0}
+nav.principale{display:flex;gap:.25rem;margin-left:auto}
+nav.principale a{text-decoration:none;font-weight:500;padding:.5rem .8rem;border-radius:4px}
+nav.principale a:hover{background:#e4e8ef}
+nav.principale a[aria-current="page"]{color:var(--cobalt);box-shadow:inset 0 -3px 0 var(--cobalt);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.35rem;border-radius:var(--r);font:600 1rem/1 var(--texte);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-safran{background:var(--rouge);color:#fff}
+.btn-safran:hover{background:#dd4650}
+.btn-cobalt{background:var(--cobalt);color:#fff}
+.btn-cobalt:hover{background:#2C5182}
+.btn-contour{border-color:currentColor;background:transparent}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.burger{display:none;margin-left:auto;background:none;border:0;padding:.5rem;cursor:pointer}
+.burger svg{width:28px;height:28px}
+
+/* Pages */
+.page{display:none}
+.page.active{display:block}
+.entete-page{padding:4rem 0 3rem;border-bottom:1px solid var(--ligne)}
+.entete-page h1{font-size:clamp(3rem,8vw,6rem);font-weight:900;color:var(--cobalt)}
+.bloc{padding:5rem 0}
+.bloc + .bloc{border-top:1px solid var(--ligne)}
+
+/* Accueil : hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:620px}
+.hero .texte{padding:4.5rem 3rem 4.5rem 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(4rem,9.5vw,8.5rem);font-weight:900;color:var(--cobalt)}
+.hero h1 span{display:block;color:var(--encre)}
+.hero p{font-size:1.25rem;max-width:34ch;margin:1.5rem 0 2rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero .visuel{position:relative;border-radius:0 0 0 120px;overflow:hidden;background:var(--encre) url(../img/hero.jpg) center/cover no-repeat}
+.hero .visuel .illus{position:absolute;inset:0;display:grid;place-items:center}
+.hero .visuel .illus svg,.salon .cadre .illus svg{width:72%;max-width:420px;aspect-ratio:1;background:var(--nuit);border-radius:50%;padding:9%;box-shadow:0 0 0 10px rgba(243,245,247,.9)}
+.enseigne{position:absolute;left:1.5rem;bottom:1.5rem;background:var(--nuit);color:var(--chaux);padding:1rem 1.25rem;border-radius:var(--r);min-width:240px}
+.enseigne .etat{display:flex;align-items:center;gap:.6rem;font:800 1.6rem/1 var(--display);text-transform:uppercase}
+.lampe{width:14px;height:14px;border-radius:50%;background:#59607a;flex:none}
+.ouvert .lampe{background:var(--safran);box-shadow:0 0 0 5px rgba(232,163,61,.25),0 0 22px var(--safran);animation:allume 1.2s ease-out 1}
+.ouvert .etat{color:var(--safran)}
+.enseigne p{margin:.35rem 0 0;color:#C9CEDB;font-size:.95rem}
+@keyframes allume{0%{opacity:0;box-shadow:none}40%{opacity:1}60%{opacity:.35}100%{opacity:1}}
+
+/* Points forts */
+.atouts{background:var(--blanc);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.atouts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.atout{display:flex;gap:.9rem;align-items:center;padding:1.6rem 1rem}
+.atout + .atout{border-left:1px solid var(--ligne)}
+.atout svg{width:36px;height:36px;flex:none;color:var(--cobalt)}
+.atout b{display:block;font-weight:700}
+.atout span{color:var(--gris);font-size:.9rem}
+
+/* Prestations phares */
+.phares{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.phare{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.phare .haut{height:180px;display:grid;place-items:center;background:var(--encre);color:var(--chaux)}
+.phare:nth-child(2) .haut{background:var(--cobalt)}
+.phare:nth-child(3) .haut{background:#2B3150}
+.phare .haut svg{width:96px;height:96px}
+.phare .corps{padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.phare h3{font-size:1.9rem;font-weight:800}
+.phare p{margin:0;color:var(--gris)}
+.phare .lien{margin-top:auto;padding-top:1rem;font-weight:600;color:var(--cobalt);text-decoration:none}
+.phare .lien:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Bande note + avis */
+.bande-avis{background:var(--nuit);color:var(--chaux)}
+.bande-avis .wrap{display:grid;grid-template-columns:320px 1fr;gap:4rem;padding-top:5rem;padding-bottom:5rem;align-items:center}
+.note-geante{font:900 8rem/.85 var(--display);color:var(--safran)}
+.etoiles{display:flex;gap:4px;color:var(--safran);margin:.75rem 0}
+.etoiles svg{width:22px;height:22px}
+.bande-avis .sous{color:#C9CEDB}
+blockquote.citation{margin:0;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35;font-weight:500;max-width:30ch}
+blockquote.citation footer{font-size:1rem;color:#C9CEDB;margin-top:1rem;font-weight:400}
+.bande-avis .btn{margin-top:2rem}
+
+/* Bloc salon */
+.salon{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.salon .cadre{aspect-ratio:4/5;border-radius:120px 120px var(--r) var(--r);overflow:hidden;position:relative;background:var(--encre) url(../img/salon1.jpg) center/cover no-repeat}
+.salon .cadre .illus{position:absolute;inset:0;display:grid;place-items:center}
+
+.salon ul{padding-left:1.2rem;margin:1.5rem 0 2rem}
+.salon li{margin-bottom:.5rem}
+
+/* Prestations : carte */
+.onglets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.onglet{border:2px solid var(--ligne);background:var(--blanc);border-radius:999px;padding:.55rem 1.2rem;font:600 .95rem var(--texte);cursor:pointer}
+.onglet[aria-selected="true"]{background:var(--encre);color:var(--blanc);border-color:var(--encre)}
+.carte-presta{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.presta{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:start}
+.presta h3{font:700 1.1rem/1.3 var(--texte);text-transform:none}
+.presta .prix{font:800 1.6rem/1 var(--display);color:var(--cobalt);font-variant-numeric:tabular-nums}
+.presta p{margin:0;color:var(--gris);font-size:.95rem;grid-column:1}
+.presta .duree{font-size:.85rem;color:var(--gris);grid-column:1}
+.presta .btn{grid-column:2;grid-row:2 / span 2;align-self:end;padding:.6rem .9rem;font-size:.9rem}
+.avertir{font-size:.9rem;color:var(--gris);background:var(--blanc);border-left:4px solid var(--safran);padding:.8rem 1rem;max-width:70ch;margin-top:2rem}
+
+/* Réservation */
+.resa{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start}
+.etapes{display:flex;gap:0;margin:0 0 2rem;padding:0;list-style:none;counter-reset:e}
+.etapes li{flex:1;padding:.75rem 0;border-bottom:3px solid var(--ligne);color:var(--gris);font-weight:600;font-size:.9rem;counter-increment:e}
+.etapes li::before{content:counter(e) ". "}
+.etapes li.faite{border-color:var(--cobalt);color:var(--encre)}
+.etapes li.encours{border-color:var(--safran);color:var(--encre)}
+.panneau-etape{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:2rem}
+.panneau-etape h2{font-size:2.2rem;margin-bottom:1.25rem}
+.choix{display:grid;gap:.6rem}
+.choix label{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:2px solid var(--ligne);border-radius:var(--r);padding:1rem 1.2rem;cursor:pointer}
+.choix label:hover{border-color:#aeb6c7}
+.choix input{position:absolute;opacity:0}
+.choix input:checked + label{border-color:var(--cobalt);background:#EEF2FC}
+.choix input:focus-visible + label{outline:3px solid var(--safran);outline-offset:2px}
+.choix .d{color:var(--gris);font-size:.9rem;display:block}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin-bottom:1.5rem}
+.jour{border:2px solid var(--ligne);background:var(--blanc);border-radius:var(--r);padding:.6rem .2rem;text-align:center;cursor:pointer;font:500 .85rem/1.3 var(--texte)}
+.jour b{display:block;font:800 1.5rem/1.1 var(--display)}
+.jour[aria-pressed="true"]{border-color:var(--cobalt);background:var(--cobalt);color:#fff}
+.jour[disabled]{opacity:.35;cursor:not-allowed}
+.creneaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.5rem}
+.creneau{border:2px solid var(--ligne);background:var(--blanc);border-radius:var(--r);padding:.6rem;font:600 .95rem var(--texte);cursor:pointer;font-variant-numeric:tabular-nums}
+.creneau[aria-pressed="true"]{border-color:var(--safran);background:var(--safran)}
+.creneau[disabled]{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.periode{font-weight:700;margin:1.25rem 0 .5rem;color:var(--gris);font-size:.9rem}
+.form-ligne{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.champ{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.champ label{font-weight:600;font-size:.95rem}
+.champ input,.champ textarea{font:inherit;padding:.8rem 1rem;border:2px solid var(--ligne);border-radius:var(--r);background:var(--chaux)}
+.champ input:focus,.champ textarea:focus{border-color:var(--cobalt);outline:none;background:#fff}
+.erreur{color:#B3261E;font-size:.875rem;min-height:1.2em}
+.nav-etape{display:flex;justify-content:space-between;margin-top:1.75rem;gap:1rem}
+.recap{background:var(--nuit);color:var(--chaux);border-radius:var(--r);padding:1.75rem;position:sticky;top:100px}
+.recap h3{font-size:1.8rem;font-weight:800;margin-bottom:1rem}
+.recap dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem}
+.recap dt{color:#9aa1b8;font-size:.9rem}
+.recap dd{margin:0;font-weight:600;text-align:right}
+.recap .total{border-top:1px solid #2c3352;margin-top:1rem;padding-top:1rem;display:flex;justify-content:space-between;font:800 1.6rem var(--display);color:var(--safran)}
+.recap p{color:#9aa1b8;font-size:.85rem;margin:1rem 0 0}
+.confirme{text-align:center;padding:3rem 2rem}
+.confirme .ok{width:72px;height:72px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;margin:0 auto 1.5rem}
+.confirme .ok svg{width:36px}
+
+.agenda-cadre{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+.agenda-cadre iframe{display:block;width:100%;height:760px;border:0}
+.agenda-attente{padding:2.5rem}
+.agenda-attente h2{font-size:2.2rem;margin-bottom:1rem}
+.agenda-attente ol{padding-left:1.25rem;margin:1rem 0 1.5rem}
+.agenda-attente li{margin-bottom:.5rem}
+.agenda-attente code{background:var(--chaux);padding:.1rem .35rem;border-radius:3px;font-size:.9em}
+
+/* Avis */
+.resume-avis{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:2rem 2.5rem;margin-bottom:2.5rem}
+.resume-avis .note-geante{font-size:6rem;color:var(--cobalt)}
+.barres{display:grid;gap:.4rem;max-width:420px}
+.barre{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:center;font-size:.9rem;color:var(--gris)}
+.barre i{height:8px;border-radius:4px;background:var(--ligne);position:relative;overflow:hidden}
+.barre i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--safran)}
+.liste-avis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.avis{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r);padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.avis .etoiles{margin:0}
+.avis .etoiles svg{width:18px;height:18px}
+.avis p{margin:0;font-size:1.05rem}
+.avis .qui{margin-top:auto;display:flex;align-items:center;gap:.6rem;color:var(--gris);font-size:.875rem}
+.avis .qui span.init{width:34px;height:34px;border-radius:50%;background:var(--chaux);display:grid;place-items:center;font-weight:700;color:var(--cobalt)}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem}
+.photo{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--encre);color:var(--chaux);display:grid;place-items:center}
+.photo.l{grid-column:span 2;grid-row:span 2}
+.photo.h{grid-row:span 2}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.logo-tuile{background:var(--chaux)!important;border:1px solid var(--ligne)}
+.photo.logo-tuile img{position:static;width:70%;height:auto;object-fit:contain}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:.75rem 1rem;background:linear-gradient(transparent,rgba(15,20,36,.85));font-size:.875rem}
+.photo:nth-child(3n){background:var(--cobalt)}
+.photo:nth-child(4n){background:#2B3150}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+.infos dl{margin:0}
+.infos dt{font:800 1.4rem var(--display);text-transform:uppercase;color:var(--cobalt);margin-top:1.75rem}
+.infos dt:first-child{margin-top:0}
+.infos dd{margin:.35rem 0 0;font-size:1.1rem}
+.carte{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);background:#e3e7ee}
+.horaires{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:.5rem}
+.horaires th,.horaires td{text-align:left;padding:.5rem 0;border-bottom:1px solid var(--ligne);font-size:1rem}
+.horaires th{font-weight:600}
+.horaires tr.auj th,.horaires tr.auj td{color:var(--cobalt);font-weight:700}
+
+/* Appel à l'action final */
+.cta{position:relative;overflow:hidden}
+.cta .wrap{position:relative;padding-top:5rem;padding-bottom:5rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.cta .carton{background:var(--chaux);padding:2.5rem 3rem;border-radius:var(--r);max-width:620px}
+.cta h2{color:var(--encre)}
+.cta p{margin:.75rem 0 1.5rem;color:var(--gris)}
+
+/* Pied de page */
+footer.site{background:var(--nuit);color:#C9CEDB;font-size:.95rem}
+footer.site .colonnes{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 0 3rem}
+footer.site h3{font-size:1.3rem;font-weight:800;color:var(--chaux);margin-bottom:1rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.5rem}
+footer.site a{text-decoration:none}
+footer.site a:hover{color:var(--blanc);text-decoration:underline}
+footer.site .logo span{color:var(--chaux)}
+footer.site .legal{border-top:1px solid #262c45;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;font-size:.85rem}
+.signature{display:inline-flex;align-items:center;gap:.6rem;color:var(--chaux)}
+.signature .monogramme{width:34px;height:34px;border-radius:50%;border:2px solid var(--safran);display:grid;place-items:center;font:800 .95rem var(--display);color:var(--safran)}
+.signature a{font-weight:600}
+
+.appel-mobile{display:none}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .texte{padding:3rem 0 2rem}
+  .hero .visuel{height:380px;border-radius:var(--r)}
+  .atouts .wrap{grid-template-columns:1fr 1fr}
+  .atout:nth-child(3){border-left:0}
+  .atout:nth-child(n+3){border-top:1px solid var(--ligne)}
+  .phares,.liste-avis{grid-template-columns:1fr 1fr}
+  .bande-avis .wrap,.salon,.contact,.resa{grid-template-columns:1fr}
+  .recap{position:static}
+  footer.site .colonnes{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  nav.principale{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--chaux);border-bottom:1px solid var(--ligne);padding:.5rem 1rem 1rem}
+  nav.principale.ouvert{display:flex}
+  nav.principale a{padding:.9rem .5rem}
+  nav.principale a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--cobalt)}
+  .burger{display:block}
+  header.site .btn-reserver{display:none}
+  .bandeau .adresse{display:none}
+  .phares,.liste-avis,.carte-presta,.form-ligne{grid-template-columns:1fr}
+  .atouts .wrap{grid-template-columns:1fr}
+  .atout + .atout{border-left:0;border-top:1px solid var(--ligne)}
+  .resume-avis{grid-template-columns:1fr;gap:1rem}
+  .jours{grid-template-columns:repeat(4,1fr)}
+  .bloc{padding:3.5rem 0}
+  .cta .carton{padding:2rem 1.5rem}
+  footer.site .colonnes{grid-template-columns:1fr}
+  footer.site{padding-bottom:5rem}
+  .appel-mobile{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:30}
+  .appel-mobile .btn{box-shadow:0 6px 20px rgba(15,20,36,.3)}
+  .appel-mobile .btn-contour{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Images des cartes de l'accueil */
+.phare .haut.photo-carte{padding:0;position:relative}
+.phare .haut.photo-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Bas de l'agenda de réservation */
+.agenda-pied{padding:1rem 1.5rem;border-top:1px solid var(--ligne);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.agenda-pied span{color:var(--gris);font-size:.95rem}
+.photo.large{grid-column:span 2}
+.pied-intro{max-width:32ch;margin-top:1rem}
+.actions-contact{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+
+/* Version démo (portfolio) */
+.demo-bandeau{background:var(--safran);color:var(--encre);text-align:center;font:600 .85rem/1.3 var(--texte);padding:.45rem 1rem}
+.plan{display:block;overflow:hidden}.plan svg{display:block;width:100%;height:100%}
