@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophia Mounoki · Portfolio</title>
+<meta name="claude:search" content="Portfolio élégant d'une étudiante en informatique qui vise le développement d'applications et web, en plusieurs pages : accueil animé façon éditeur de code, formation avec frise, expériences, projets testables en ligne (application Cap, jeux 3D, boutique en ligne, site vitrine, moteur de recherche, terminal SQL), code source en lecture seule, passions, compétences, CV téléchargeable et contact. Fond sombre graphite, accents lavande et menthe, pistes de circuit animées.">
+<style>
+@font-face{font-family:SG;font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SG;font-weight:600;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SG;font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:IN;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:IN;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:JB;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:JB;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:light-dark(#f5f5f2,#0b0d12);--panel:light-dark(#ffffff,#12151c);--panel2:light-dark(#ecedf1,#181c25);--ink:light-dark(#12141a,#e9ebf1);--soft:light-dark(#5a6072,#9aa1b3);--line:light-dark(#12141a1a,#ffffff17);--acc:light-dark(#4f5bd5,#8b9cff);--mint:light-dark(#0e8a6e,#7fe0c1);--coral:light-dark(#d6503a,#ff8f70);--code:#0f1218}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 IN,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:SG,IN,sans-serif;font-weight:700;line-height:1.06;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.6vw,50px);margin-bottom:20px}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--acc)}
+.mono{font-family:JB,ui-monospace,monospace}
+.wrap{max-width:1200px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15.5px IN,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.go{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b0d12)}
+.btn.go:hover{box-shadow:0 10px 30px -10px var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.chip{display:inline-block;font:500 12.5px JB,monospace;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--soft);margin:0 6px 8px 0;background:var(--panel)}
+.page{display:none}.page.on{display:block;animation:pin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px SG,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:light-dark(#fff,#0b0d12);font:600 14px JB,monospace}
+.menu{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.menu a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:10px;position:relative}
+.menu a:hover{color:var(--ink)}
+.menu a.on{color:var(--ink)}.menu a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--acc)}
+@media(max-width:900px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.menu{margin-left:0;width:100%}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#accueil"><b>SM</b>Sophia Mounoki</a>
+<nav class="menu" id="menu" aria-label="Menu du portfolio"></nav>
+</div></header>
+
+<!-- ======================= ACCUEIL ======================= -->
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.circuit .t{fill:none;stroke:var(--line);stroke-width:1.5}
+.circuit .p{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 600;animation:pulse 6s linear infinite}
+.circuit .p.m{stroke:var(--mint)}
+.circuit circle{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+@keyframes pulse{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;min-height:min(88vh,740px);padding-block:56px}
+.me-pic{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.me-pic .ph{position:relative;width:74px;height:74px;flex:none}
+.me-pic img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 28%}
+.me-pic .ph::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed var(--acc);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 13px JB,monospace;color:var(--mint);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
+.hero h1{font-size:clamp(46px,7.4vw,84px);line-height:.98}
+.typed{font:500 clamp(16px,1.9vw,20px) JB,monospace;color:var(--acc);margin:18px 0 18px;min-height:1.6em}
+.typed::after{content:"";display:inline-block;width:.55em;height:1.1em;background:var(--acc);vertical-align:-.18em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.ide{background:var(--code);border-radius:16px;border:1px solid #ffffff1c;box-shadow:0 40px 80px -30px #000a,0 0 0 1px #00000010;overflow:hidden;color:#d9dcef;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);transition:transform .6s}
+.ide:hover{transform:none}
+.ide .bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#151924;border-bottom:1px solid #ffffff12;font:500 12.5px JB,monospace;color:#8f96ad}
+.ide .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.ide .bar i:nth-child(2){background:#febc2e}.ide .bar i:nth-child(3){background:#28c840;margin-right:10px}
+.ide .tab{padding:3px 10px;border-radius:6px;background:#0f1218;color:#d9dcef}
+.ide pre{margin:0;padding:20px 20px 24px;font:14px/1.75 JB,monospace;white-space:pre-wrap;min-height:330px}
+.k{color:#c49bff}.s{color:#7fe0c1}.n{color:#ffb38a}.c{color:#6b7391}.f{color:#8bc4ff}
+.run{margin-top:4px;color:#7fe0c1}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ide{transform:none}}
+</style>
+<main class="page" data-page="accueil">
+<section class="hero">
+ <svg class="circuit" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="circuit"></svg>
+ <div class="wrap">
+  <div>
+   <div class="me-pic"><div class="ph"><img src="img/sophia.jpg" alt="Portrait de Sophia Mounoki"></div><span class="status"><i></i>Ouverte aux stages</span></div>
+   <h1>Sophia<br>Mounoki</h1>
+   <div class="typed" id="typed" aria-live="polite"></div>
+   <p class="lead">Étudiante en Licence 2 Informatique-Électronique à Dijon. Joyeuse, curieuse et rigoureuse, je construis des applications, des bases de données, des jeux en 3D et des sites web, et je veux en faire mon métier.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn go" href="#projets">Tester mes projets</a><a class="btn" href="#cv">Télécharger mon CV</a></div>
+  </div>
+  <div class="ide" aria-label="Présentation de Sophia sous forme de code">
+   <div class="bar"><i></i><i></i><i></i><span class="tab">sophia.js</span></div>
+   <pre id="idecode"></pre>
+  </div>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.kicker{font:500 13.5px JB,monospace;color:var(--acc);margin-bottom:12px;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s}
+.fact:hover{transform:translateY(-4px);border-color:var(--acc)}
+.fact b{display:block;font:700 34px SG,sans-serif;color:var(--acc);line-height:1.1}
+.fact span{color:var(--soft);font-size:14.5px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="wrap about">
+ <div class="rv"><span class="kicker">// qui je suis</span><h2>La joie de créer</h2>
+  <p>J'ai grandi à Brazzaville, au Congo, et je suis arrivée en France en 2023 pour mes études. Changer de pays, de système et même de discipline, je l'ai vécu comme une aventure, avec le sourire.</p>
+  <p>Après une année de comptabilité, j'ai trouvé ma voie : l'informatique. Ce qui me fait vibrer, c'est de voir une idée devenir une application qui fonctionne, qu'on peut tester et partager.</p>
+  <p>À côté de mes études, je travaille dans la restauration depuis 2024. J'y ai appris à m'organiser, à garder le sourire pendant les rushs et à travailler en équipe.</p></div>
+ <div class="facts rv">
+  <div class="fact"><b id="nbtest">7</b><span>projets testables en ligne</span></div>
+  <div class="fact"><b>2</b><span>pays, une même envie d'apprendre</span></div>
+  <div class="fact"><b>3D</b><span>jeux réalisés avec Three.js</span></div>
+  <div class="fact"><b>Java · SQL · Node.js</b><span>applications, bases de données et serveurs web</span></div>
+ </div>
+</div></section>
+
+<style>
+.quals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.q:hover{transform:translateY(-4px);border-color:var(--acc)}
+.q::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.q:hover::before{transform:scaleY(1)}
+.q b{display:block;font:600 20px SG,sans-serif;margin-bottom:6px}.q span{color:var(--soft);font-size:15px}
+.amb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.am{padding:28px;background:var(--panel);border-right:1px solid var(--line)}
+.am:last-child{border-right:0}
+.am small{font:500 13px JB,monospace;color:var(--mint)}
+.am b{display:block;font:700 24px SG,sans-serif;margin:8px 0 8px}
+.am p{color:var(--soft);margin:0}
+.road{height:3px;background:var(--line);border-radius:3px;margin:30px 0 0;position:relative;overflow:hidden}
+.road i{position:absolute;inset:0;width:34%;background:var(--acc);border-radius:3px}
+</style>
+<section class="sec" style="background:var(--panel2)"><div class="wrap">
+ <div class="rv"><span class="kicker">// mes qualités</span><h2>Ce que j'apporte à une équipe</h2></div>
+ <div class="quals rv" id="quals"></div>
+</div></section>
+<section class="sec"><div class="wrap">
+ <div class="rv"><span class="kicker">// mes ambitions</span><h2>Développement d'applications, web et bases de données</h2></div>
+ <div class="amb rv">
+  <div class="am"><small>maintenant</small><b>Réussir ma licence</b><p>Consolider mes bases en programmation, en bases de données et en conception d'interfaces.</p></div>
+  <div class="am"><small>ensuite</small><b>Me spécialiser</b><p>Poursuivre mes études en développement d'applications, web ou bases de données, et apprendre sur le terrain grâce aux stages.</p></div>
+  <div class="am"><small>objectif</small><b>Créer des applis utiles</b><p>Concevoir des applications, des sites et les bases de données qui les font fonctionner, pour simplifier la vie des gens et des entreprises.</p></div>
+ </div>
+ <div class="road rv" aria-hidden="true"><i></i></div>
+</div></section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:8px;min-height:150px;padding:24px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.tile::after{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--acc);opacity:.08;transition:transform .4s,opacity .4s}
+.tile:hover{transform:translateY(-4px);border-color:var(--acc)}.tile:hover::after{transform:scale(1.5);opacity:.16}
+.tile b{font:700 24px SG,sans-serif}.tile span{color:var(--soft);font-size:15px}
+.tile i{margin-top:auto;font:500 13.5px JB,monospace;font-style:normal;color:var(--acc)}
+</style>
+<section class="sec" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="rv"><span class="kicker">// explorer</span><h2>Mon portfolio</h2></div>
+ <div class="tiles rv" id="tiles"></div>
+</div></section>
+</main>
+
+<!-- ======================= EN-TÊTE DE PAGE ======================= -->
+<style>
+.phead{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:clamp(48px,7vw,88px) 0 clamp(36px,5vw,56px)}
+.phead .path{font:500 13.5px JB,monospace;color:var(--soft);margin-bottom:14px}
+.phead .path a{color:var(--acc);text-decoration:none}
+.phead h1{font-size:clamp(42px,6.4vw,72px)}
+.phead p{font-size:18.5px;color:var(--soft);margin:14px 0 0}
+.phead::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 60px color-mix(in srgb,var(--acc) 4%,transparent),0 0 0 120px color-mix(in srgb,var(--acc) 3%,transparent)}
+</style>
+
+<!-- ======================= FORMATION ======================= -->
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.carte{background:var(--panel);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.carte svg{display:block;width:100%;height:auto}
+.carte .land{fill:var(--panel2);stroke:var(--line);stroke-width:1.5}
+.carte text{font:600 15px SG,sans-serif;fill:var(--ink)}.carte .s{font:500 11.5px JB,monospace;fill:var(--soft)}
+.route{stroke-dasharray:8 8;animation:march 1.6s linear infinite}@keyframes march{to{stroke-dashoffset:-32}}
+.frise{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;opacity:0;transform:translateX(-16px)}
+.fr.vu{opacity:1;transform:none;transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.fr .y{font:500 15px JB,monospace;color:var(--acc)}
+.fr b{display:block;line-height:1.35;font-weight:600}.fr span{font-size:14px;color:var(--soft)}
+.typ{display:inline-block;font:500 11px JB,monospace;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:2px;border:1px solid var(--acc);color:var(--acc)}
+.typ.sg{border-color:var(--mint);color:var(--mint)}.typ.em{border-color:var(--coral);color:var(--coral)}
+.dip{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:14px}
+.dip .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline}
+.dip h3{font-size:23px}.dip .when{font:500 14px JB,monospace;color:var(--acc)}
+.dip p{margin:6px 0 12px;color:var(--soft)}
+.dip details{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.dip summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}
+.dip summary::marker{color:var(--acc)}
+.dip ul{columns:2 260px;margin:6px 0 4px;padding-left:20px}.dip li{margin-bottom:5px;break-inside:avoid}
+.dip li small{font:500 12px JB,monospace;color:var(--soft)}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page" data-page="formation">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / formation</div><h1>Formation</h1><p>Des sciences à Brazzaville à l'informatique à Dijon, en passant par la gestion.</p></div></div>
+<section class="sec"><div class="wrap fgrid">
+ <div><h2 style="font-size:28px">Carte du parcours</h2>
+  <div class="carte"><svg viewBox="0 0 420 380" role="img" aria-label="Carte stylisée : de Brazzaville au Congo jusqu'à Dijon en France">
+   <path class="land" d="M190 18c40 6 74 4 98 26s16 52-8 66-60 10-66 40 18 56-6 82-58 4-74 38-6 70-34 90l-60-6c10-30 30-56 30-90s-30-48-20-80 40-40 50-70-10-54 20-74z"/>
+   <path class="route" d="M120 330C160 260 200 220 230 170S300 90 300 70" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="120" cy="330" r="8" fill="var(--mint)"/><circle cx="300" cy="70" r="9" fill="var(--acc)"/><circle cx="300" cy="70" r="20" fill="none" stroke="var(--acc)" stroke-width="1.5"><animate attributeName="r" values="12;26;12" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/></circle>
+   <text x="138" y="334">Brazzaville, Congo</text><text class="s" x="138" y="352">2004 – 2023 · bac, licence de physique</text>
+   <text x="282" y="56" text-anchor="end">Dijon, France</text><text class="s" x="282" y="40" text-anchor="end">depuis 2023 · BTS, licence informatique</text>
+  </svg></div>
+ </div>
+ <div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><h2 style="font-size:28px;margin:0">Frise chronologique</h2><button class="btn" id="replay" type="button">Rejouer</button></div>
+  <div class="frise" id="frise"></div></div>
+</div></section>
+<section class="sec" style="background:var(--panel2)"><div class="wrap"><h2>Diplômes et cours</h2><div id="dips"></div></div></section>
+</main>
+
+<!-- ======================= EXPÉRIENCES ======================= -->
+<style>
+.xp{display:grid;gap:14px}
+.x{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .25s}
+.x:hover{border-color:var(--acc)}
+.x .d{font:500 14px JB,monospace;color:var(--acc)}
+.x h3{margin-bottom:4px}.x .w{color:var(--soft)}
+.x ul{margin:10px 0 0;padding-left:20px}
+@media(max-width:700px){.x{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<main class="page" data-page="experiences">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / experiences</div><h1>Expériences</h1><p>Restauration, enseignement, vendanges : le terrain m'a appris l'organisation, la pédagogie et l'esprit d'équipe.</p></div></div>
+<section class="sec"><div class="wrap"><div class="xp" id="xp"></div></div></section>
+</main>
+
+<!-- ======================= PROJETS ======================= -->
+<style>
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s,border-color .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--acc) 60%,transparent)}
+.pc .cov{aspect-ratio:16/10;overflow:hidden;background:var(--code);position:relative}
+.pc .cov img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.pc:hover .cov img{transform:scale(1.05)}
+.pc .live{position:absolute;left:14px;top:14px;font:500 12px JB,monospace;background:#0b0d12d9;color:#7fe0c1;padding:5px 10px;border-radius:8px;display:flex;align-items:center;gap:7px}
+.pc .live i{width:7px;height:7px;border-radius:50%;background:#7fe0c1}
+.pc .t{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc small{font:500 12.5px JB,monospace;color:var(--soft)}
+.pc b{font:700 23px SG,sans-serif}.pc p{color:var(--soft);margin:0}
+.pc .go{margin-top:auto;font:500 13.5px JB,monospace;color:var(--acc)}
+</style>
+<main class="page" data-page="projets">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / projets</div><h1>Projets</h1><p>Chaque projet se teste directement ici, sans rien installer.</p></div></div>
+<section class="sec"><div class="wrap"><div class="plist" id="plist"></div></div></section>
+</main>
+
+<!-- ======================= DÉTAIL PROJET ======================= -->
+<style>
+.shot{border-radius:14px;overflow:hidden;background:var(--code);border:1px solid #ffffff1c;box-shadow:0 30px 60px -30px #0008}
+.shot .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#151924;color:#8f96ad;font:500 12px JB,monospace}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.shot .bar i:nth-child(2){background:#febc2e}.shot .bar i:nth-child(3){background:#28c840;margin-right:8px}
+.shot img{display:block;width:100%}
+.gal{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:56px}
+.gal .side{display:grid;gap:22px}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.det ul{padding-left:20px;margin:0 0 18px}.det li{margin-bottom:8px}
+.learn{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:22px}
+.learn b{font:600 18px SG,sans-serif;display:block;margin-bottom:6px}
+.testz{margin-top:64px}
+.play{aspect-ratio:16/10;width:100%;border:0;display:block;background:#111}
+.play.site{aspect-ratio:auto;height:min(78vh,760px);background:#fff}
+.launch{display:grid;place-items:center;aspect-ratio:16/9;background:var(--code) center/cover;position:relative;border-radius:14px;overflow:hidden;border:1px solid #ffffff1c}
+.launch::before{content:"";position:absolute;inset:0;background:#0b0d12a8}
+.launch .btn{position:relative}
+@media(max-width:900px){.gal,.det{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page" data-page="projet"><div id="pdet"></div></main>
+
+<!-- Puissance 4 web -->
+<style>
+.p4{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.p4 canvas{width:100%;max-width:640px;display:block;margin:auto;cursor:pointer;touch-action:manipulation;border-radius:14px}
+.p4side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--soft);font:600 14px IN,sans-serif;cursor:pointer}
+.seg button.on{background:var(--acc);color:light-dark(#fff,#0b0d12)}
+.pl{display:flex;align-items:center;gap:10px;font-weight:600}
+.pl i{width:18px;height:18px;border-radius:50%}
+.pl small{margin-left:auto;font:500 14px JB,monospace;color:var(--soft)}
+#p4msg{font:500 14px JB,monospace;color:var(--acc);min-height:44px}
+@media(max-width:900px){.p4{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<!-- Terminal SQL -->
+<style>
+.term{background:var(--code);color:#d9dcef;border-radius:14px;border:1px solid #ffffff1c;overflow:hidden}
+.term .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#151924;color:#8f96ad;font:500 12px JB,monospace}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840;margin-right:8px}
+.term pre{margin:0;padding:18px;font:13.5px/1.7 JB,monospace;white-space:pre-wrap;height:380px;overflow:auto}
+.term .h{color:#8b9cff}.term .g{color:#7fe0c1}.term .y{color:#ffb38a}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tbtns button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13.5px JB,monospace;cursor:pointer}
+.tbtns button:hover{border-color:var(--acc)}
+.tbtns select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px IN,sans-serif;padding:0 10px}
+</style>
+
+<!-- Visionneuse de code protégée -->
+<style>
+.code{margin-top:64px}
+.code .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.code .tabs button{flex:none;font:500 13px JB,monospace;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--soft);cursor:pointer}
+.code .tabs button.on{border-color:var(--acc);color:var(--ink)}
+.code .box{position:relative;border-radius:14px;overflow:hidden;border:1px solid #ffffff1c;background:var(--code)}
+.code .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#151924;color:#8f96ad;font:500 12.5px JB,monospace}
+.code .scr{max-height:540px;overflow:auto;display:flex;align-items:flex-start;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.code pre{margin:0;padding:16px 18px 16px 0;font:13px/1.7 JB,monospace;color:#d9dcef;white-space:pre}
+.code pre.gut{flex:none;color:#4d5470;text-align:right;padding-left:14px;padding-right:16px;position:sticky;left:0;background:var(--code)}
+.code .wm{position:absolute;inset:44px 0 0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='20' y='110' transform='rotate(-20 150 90)' fill='%23ffffff' fill-opacity='0.045' font-family='monospace' font-size='16'%3E%C2%A9 Sophia Mounoki%3C/text%3E%3C/svg%3E")}
+.code .legal{font-size:13.5px;color:var(--soft);margin-top:10px}
+.hljs-keyword,.hljs-built_in,.hljs-type{color:#c49bff}.hljs-string{color:#7fe0c1}.hljs-comment{color:#6b7391;font-style:italic}
+.hljs-number,.hljs-literal{color:#ffb38a}.hljs-title,.hljs-title\.function_,.hljs-title\.class_{color:#8bc4ff}.hljs-attr,.hljs-attribute,.hljs-selector-class,.hljs-selector-id{color:#ff9fc9}.hljs-tag,.hljs-name{color:#c49bff}
+</style>
+
+<!-- ======================= PASSIONS ======================= -->
+<style>
+.pas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pa{border-radius:18px;padding:26px;background:var(--panel);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.pa:hover{transform:translateY(-4px);border-color:var(--acc)}
+.pa svg{width:44px;height:44px;margin-bottom:12px;color:var(--acc)}
+.pa h3{font-size:22px;margin-bottom:8px}.pa p{margin:0;color:var(--soft)}
+</style>
+<main class="page" data-page="passions">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / passions</div><h1>Passions</h1><p>Ce qui me donne le sourire, en dehors des cours.</p></div></div>
+<section class="sec"><div class="wrap"><div class="pas" id="pas"></div></div></section>
+</main>
+
+<!-- ======================= COMPÉTENCES ======================= -->
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.sk{border-radius:18px;padding:26px;background:var(--panel);border:1px solid var(--line)}
+.sk h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}.sk h3 i{width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.sk ul{margin:0;padding:0;list-style:none}.sk li{padding:8px 0;border-top:1px solid var(--line)}.sk li:first-child{border-top:0}
+</style>
+<main class="page" data-page="competences">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / competences</div><h1>Compétences</h1><p>Le code d'abord, avec un bagage en électronique et en gestion.</p></div></div>
+<section class="sec"><div class="wrap"><div class="skills" id="skills"></div></div></section>
+</main>
+
+<!-- ======================= CV ======================= -->
+<style>
+.cvz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cvz .paper{border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px #000a;border:1px solid var(--line);transform:rotate(-1.5deg);transition:transform .5s}
+.cvz .paper:hover{transform:rotate(0) scale(1.02)}
+.cvz .paper img{display:block;width:100%}
+#cvmsg{font-size:14px;color:var(--soft);min-height:22px;margin-top:12px}
+@media(max-width:900px){.cvz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page" data-page="cv">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / cv</div><h1>Mon CV</h1><p>Une page, l'essentiel, au format PDF.</p></div></div>
+<section class="sec"><div class="wrap cvz">
+ <div class="paper"><img src="img/cv-apercu.jpg" alt="Aperçu du CV de Sophia Mounoki"></div>
+ <div><span class="kicker">// cv-sophia-mounoki.pdf</span><h2>Téléchargez mon CV</h2>
+  <p>Formation, projets, expériences et compétences, réunis sur une page A4 prête à imprimer ou à joindre à un dossier.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn go" id="cvdl" href="cv-sophia-mounoki.pdf" target="_blank" rel="noopener">Télécharger le PDF</a><a class="btn" href="#contact">Me contacter</a></div>
+  <div id="cvmsg" aria-live="polite"></div>
+ </div>
+</div></section>
+</main>
+
+<!-- ======================= CONTACT ======================= -->
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ccard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:14px}
+.ccard .mail{font:600 clamp(18px,2.3vw,24px) SG,sans-serif;overflow-wrap:anywhere}
+.ghc{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.ghc:hover,.ghc:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.ghc svg{width:34px;height:34px;flex:none;color:var(--acc)}
+.ghc span{display:grid;gap:2px;min-width:0}.ghc b{font:600 17px SG,sans-serif;overflow-wrap:anywhere}.ghc small{color:var(--soft);font-size:14px}
+.ghc i{margin-left:auto;font-style:normal;color:var(--acc);font-size:20px}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page" data-page="contact">
+<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / contact</div><h1>Contact</h1><p>Un stage, une question, un projet ? Je serai ravie de vous lire. Retrouvez aussi mon code sur GitHub et mon parcours sur LinkedIn.</p></div></div>
+<section class="sec"><div class="wrap ct">
+ <div><h2>Travaillons ensemble</h2><p>Vous cherchez une stagiaire motivée, rigoureuse et souriante, qui aime autant le code que le travail en équipe ? Écrivez-moi.</p></div>
+ <div class="ccard">
+  <span class="kicker" style="margin:0">// e-mail</span>
+  <span class="mail">sophiamounoki.10@gmail.com</span>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn go" id="copy" type="button">Copier l'adresse</button><a class="btn" href="mailto:sophiamounoki.10@gmail.com?subject=Contact%20depuis%20votre%20portfolio">Écrire un e-mail</a></div>
+  <span id="copied" aria-live="polite" style="font-size:14px;color:var(--soft);min-height:22px"></span>
+  <span class="kicker" style="margin:8px 0 0">// github</span>
+  <a class="ghc" href="https://github.com/mounoki-sophia" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span><b>github.com/mounoki-sophia</b><small>Le code de mes projets, avec captures et explications</small></span><i>↗</i></a>
+  <span class="kicker" style="margin:8px 0 0">// linkedin</span>
+  <a class="ghc" href="https://www.linkedin.com/in/sophia-mounoki-65b8922b9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3.2"/><path d="M6.8 18.2c.9-2.6 2.9-4 5.2-4s4.3 1.4 5.2 4"/></svg><span><b>Sophia Mounoki sur LinkedIn</b><small>Mon parcours, ma formation et mes expériences</small></span><i>↗</i></a>
+  <span style="color:var(--soft);font-size:15px">Dijon, Bourgogne-Franche-Comté</span>
+ </div>
+</div></section>
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--soft)"><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 Sophia Mounoki · Tous droits réservés</span><span class="mono">fait avec HTML, CSS et JavaScript</span></div></footer>
+
+<script src="js/hl.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const pages=[['accueil','Accueil'],['formation','Formation'],['experiences','Expériences'],['projets','Projets'],['passions','Passions'],['competences','Compétences'],['cv','CV'],['contact','Contact']];
+$('#menu').innerHTML=pages.map(p=>`<a href="#${p[0]}" data-m="${p[0]}">${p[1]}</a>`).join('');
+
+/* ---------- circuit animé ---------- */
+{const tr=[[0,120,'h',380,'v',260,'h',620],[1200,90,'h',880,'v',220,'h',700],[0,520,'h',260,'v',420,'h',560,'v',360],[1200,640,'h',940,'v',520,'h',780],[300,760,'v',640,'h',520,'v',560],[900,0,'v',140,'h',1040,'v',300,'h',1200]];
+ let h='';tr.forEach((t,i)=>{let d=`M${t[0]} ${t[1]}`,x=t[0],y=t[1];for(let j=2;j<t.length;j+=2){if(t[j]=='h')x=t[j+1];else y=t[j+1];d+=` L${x} ${y}`}
+  h+=`<path class="t" d="${d}"/><path class="p ${i%2?'m':''}" d="${d}" style="animation-delay:${-i*1.3}s;animation-duration:${5+i%3}s"/><circle cx="${x}" cy="${y}" r="5"/>`});
+ $('#circuit').innerHTML=h;}
+
+/* ---------- texte tapé ---------- */
+{const lines=['> future développeuse d\'applications','> web, bases de données et 3D','> joyeuse, rigoureuse, motivée'];
+ const el=$('#typed');let li=0,ci=0,del=false;
+ if(calm)el.textContent=lines[0];else(function tick(){const L=lines[li];el.textContent=L.slice(0,ci);
+  if(!del&&ci<L.length){ci++;setTimeout(tick,45)}else if(!del){del=true;setTimeout(tick,1800)}else if(ci>0){ci--;setTimeout(tick,22)}else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}})();}
+
+/* ---------- éditeur qui s'écrit ---------- */
+{const parts=[['k','const '],['f','sophia'],['',' = {\n'],['','  humeur: '],['s','"joyeuse"'],['',',\n  etudes: '],['s','"Licence 2 Informatique-Électronique"'],['',',\n  ville: '],['s','"Dijon"'],['',',\n  objectif: '],['s','"applications, web et bases de données"'],['',',\n  langages: ['],['s','"Java"'],['',', '],['s','"Python"'],['',', '],['s','"C/C++"'],['',', '],['s','"JavaScript"'],['',', '],['s','"SQL"'],['','],\n  projets: '],['n','8'],['',',\n  qualites: ['],['s','"rigoureuse"'],['',', '],['s','"organisée"'],['',', '],['s','"adaptable"'],['','],\n};\n\n'],['c','// prête pour un stage ou une alternance ?\n'],['f','sophia'],['','.'],['f','rejoindreVotreEquipe'],['','();']];
+ const pre=$('#idecode');
+ if(calm){pre.innerHTML=parts.map(p=>p[0]?`<span class="${p[0]}">${esc(p[1])}</span>`:esc(p[1])).join('')+'\n<span class="run">✓ compilé avec succès</span>'}
+ else{let pi=0,ci=0;const out=[];(function step(){if(pi>=parts.length){pre.innerHTML=out.join('')+'\n<span class="run">✓ compilé avec succès</span>';return}
+  const [c,t]=parts[pi];ci++;const cur=t.slice(0,ci);pre.innerHTML=out.join('')+(c?`<span class="${c}">${esc(cur)}</span>`:esc(cur))+'<span style="background:#8b9cff">&nbsp;</span>';
+  if(ci>=t.length){out.push(c?`<span class="${c}">${esc(t)}</span>`:esc(t));pi++;ci=0}setTimeout(step,t[ci-1]=='\n'?120:22)})();}}
+
+/* ---------- données ---------- */
+const ic={
+ code:'<path d="M17 14L7 24l10 10M31 14l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ shield:'<path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ book:'<path d="M6 10c7-3 13-2 18 3 5-5 11-6 18-3v26c-7-3-13-2-18 3-5-5-11-6-18-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 13v26" stroke="currentColor" stroke-width="3"/>',
+ run:'<circle cx="29" cy="9" r="4.5" fill="currentColor"/><path d="M14 22l8-6 8 4 4 8M22 16l-4 14-8 8M18 30l10 4 2 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ music:'<path d="M18 36V10l22-4v26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="36" r="5.5" fill="currentColor"/><circle cx="35" cy="32" r="5.5" fill="currentColor"/>',
+ heart:'<path d="M24 40S6 29 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'};
+const quals=[['Joyeuse','Ma bonne humeur donne de l\'élan à toute l\'équipe, même les jours chargés.'],['Rigoureuse','La comptabilité m\'a appris qu\'un chiffre faux fausse tout. Même exigence pour mon code.'],['Organisée','Je mène de front mes études, un emploi depuis 2024, le piano au conservatoire et mes séances de musculation.'],['Adaptable','Nouveau pays, nouvelle discipline : j\'apprends vite et je m\'adapte.'],['Esprit d\'équipe','Cours d\'ensemble au conservatoire avec violon, flûte et contrebasse, projet en binôme, service en restaurant : j\'aime construire avec les autres.']];
+$('#quals').innerHTML=quals.map(q=>`<div class="q"><b>${q[0]}</b><span>${q[1]}</span></div>`).join('');
+const tiles=[['formation','Formation','Mon parcours d\'études et mes cours'],['experiences','Expériences','Stage et emplois'],['projets','Projets','Des projets à tester en ligne'],['passions','Passions','Ce qui me fait vibrer'],['competences','Compétences','Ce que je sais faire'],['cv','CV','À télécharger en PDF']];
+$('#tiles').innerHTML=tiles.map(t=>`<a class="tile" href="#${t[0]}"><b>${t[1]}</b><span>${t[2]}</span><i>ouvrir →</i></a>`).join('');
+
+const frise=[['2022','Baccalauréat scientifique, série D','Brazzaville','Formation'],['2022','Caissière, Heldau Restaurant','Brazzaville','Emploi'],['2023','Licence Sciences Physiques, 1re année','Université Marien Ngouabi, Brazzaville','Formation'],['2023','Formation en informatique bureautique','Centre Good Tech, Brazzaville','Formation'],['2023','Arrivée en France · BTS Comptabilité et Gestion','Campus Sup\'Arcades, Dijon','Formation'],['2024','Stage en comptabilité, 6 semaines','Au Faîte 21, Chenôve','Stage'],['2024','Équipière polyvalente','La Lib, Dijon','Emploi'],['2024','Licence Informatique-Électronique, 1re année','Université de Bourgogne, Dijon','Formation'],['2025','Licence Informatique-Électronique, 2e année','Université Bourgogne Europe, Dijon','Formation'],['2025','Cours de mathématiques à domicile','Élève de 5e, Dijon','Emploi'],['2026','Vendanges','Domaine Dujac, Bourgogne','Emploi']].reverse();
+const tcls={Formation:'',Stage:'sg',Emploi:'em'};
+$('#frise').innerHTML=frise.map(f=>`<div class="fr"><span class="y">${f[0]}</span><div><b>${f[1]}<span class="typ ${tcls[f[3]]}">${f[3].toLowerCase()}</span></b><span>${f[2]}</span></div></div>`).join('');
+const jouerFrise=()=>{const it=$$('#frise .fr');it.forEach(e=>e.classList.remove('vu'));if(calm){it.forEach(e=>e.classList.add('vu'));return}it.slice().reverse().forEach((e,i)=>setTimeout(()=>e.classList.add('vu'),150+i*160))};
+$('#replay').addEventListener('click',jouerFrise);
+
+const dips=[
+ ['Licence Sciences et Techniques, parcours Informatique-Électronique','2024 – aujourd\'hui','Université Bourgogne Europe (ex-Université de Bourgogne), Dijon','Ma formation actuelle, tournée vers la programmation et le développement.',
+  [['2e année · semestre 4',['Programmation en C et C++ <small>Info4A</small>','Systèmes et réseaux <small>Info4B</small>','Informatique <small>Info4C</small>','Électronique <small>Elec4A</small>','<small>IEC4A</small>','Mathématiques pour l\'informatique et l\'électronique <small>MaIE4A</small>']],
+   ['2e année · semestre 3',['Programmation en Python <small>Info3A</small>','Informatique graphique 3D, Three.js <small>Info3Ba</small>','Bases de données <small>Info3Bb</small>','Électronique <small>Elec3A</small>','Mathématiques pour l\'informatique et l\'électronique <small>MaIE3A</small>','Anglais']],
+   ['1re année',['Algorithmique et programmation','Web','Image','Méthodologie de développement d\'application','Programmation objet','Interfaces visuelles','Électronique analogique et numérique 1 et 2','Acquisition et conditionnement du signal','Mathématiques pour l\'informatique et l\'électronique 1 et 2','Anglais']]]],
+ ['BTS Comptabilité et Gestion, 1re année','2023 – 2024','Campus Sup\'Arcades, Lycée privé Les Arcades, Dijon','Une année qui m\'a donné le sens de la rigueur et la compréhension d\'une entreprise.',[['Matières principales',['Comptabilité générale','Paie et bulletins de salaire','Fiscalité et déductibilité des charges','Gestion des créances','Tableur Excel']]]],
+ ['Licence Sciences Physiques, 1re année','2022 – 2023','Université Marien Ngouabi, Brazzaville (Congo)','Ma première année d\'études supérieures, en sciences.',[]],
+ ['Baccalauréat scientifique, série D','2022','Lycée Fondation Guillaume, Brazzaville (Congo)','Option sciences naturelles. Diplôme reconnu en France (niveau 4).',[]]];
+$('#dips').innerHTML=dips.map(d=>`<div class="dip rv"><div class="hd"><h3>${d[0]}</h3><span class="when">${d[1]}</span></div><p>${d[2]} · ${d[3]}</p>${d[4].map(g=>`<details><summary>${g[0]} · ${g[1].length} cours</summary><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}</div>`).join('');
+
+const exp=[['Été 2026','Vendanges','Domaine Dujac · Morey-Saint-Denis (Bourgogne)',['Récolte du raisin au sein d\'une équipe de vendangeurs','Travail physique et en extérieur, qui demande endurance et régularité']],
+ ['Fin 2025 – mai 2026','Cours de mathématiques à domicile','Élève de 5e · Dijon',['Explication des notions du programme de 5e et exercices d\'entraînement','Une expérience qui m\'a appris la pédagogie et la patience']],
+ ['Depuis avril 2024','Équipière polyvalente','La Lib, restauration · Dijon',['Accueil, conseil et encaissement des clients','Préparation des commandes et respect des règles d\'hygiène','Travail en équipe pendant les rushs, en parallèle de mes études']],
+ ['Mai – juillet 2024','Stage en comptabilité · 6 semaines','Au Faîte 21 · Chenôve',['Découverte de la comptabilité en entreprise']],
+ ['Mars – avril 2023','Formation en informatique bureautique · 2 mois','Centre Good Tech, association GOOD · Brazzaville',['Perfectionnement sur Word, Excel et PowerPoint','Impression, numérisation et plastification de documents']],
+ ['Juin – août 2022','Caissière','Heldau Restaurant · Brazzaville',['Vente, service client et tenue de caisse','Suivi des produits et du matériel']]];
+$('#xp').innerHTML=exp.map(e=>`<div class="x rv"><div class="d">${e[0]}</div><div><h3>${e[1]}</h3><div class="w">${e[2]}</div><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const pas=[['code','Créer des applis et des sites','Voir une idée devenir une application qu\'on peut tester et partager, c\'est ce qui me motive le plus. Ce portfolio en est un exemple.'],['shield','La cybersécurité','Comprendre comment on protège les données et les systèmes : une curiosité qui accompagne ma passion du développement.'],['music','Le piano','J\'apprends le piano au conservatoire de Longvic et je joue en cours d\'ensemble avec violon, flûte, contrebasse… Jouer à plusieurs, c\'est écouter les autres pour que tout sonne juste, comme dans une équipe de développement.'],['run','La musculation','Je m\'entraîne régulièrement en salle. La régularité et la persévérance que ça demande, je les applique aussi à mes études.'],['book','La lecture','J\'aime les livres de développement personnel et sur l\'esprit d\'entreprendre, comme « L\'Effet cumulé », « L\'Homme le plus riche de Babylone » ou « Les 5 langages de l\'amour ». Ils m\'apprennent la discipline, la gestion et la relation aux autres.'],['heart','Le bénévolat','Je participe à une activité bénévole au sein d\'une association : aller à la rencontre des gens, les écouter et échanger avec respect. Cela m\'apprend l\'aisance à l\'oral, la patience et le goût d\'aider les autres, à l\'université comme au travail.']];
+$('#pas').innerHTML=pas.map(p=>`<div class="pa rv"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[p[0]]}</svg><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const skills=[['Développement web',['HTML et CSS','JavaScript','Three.js (3D dans le navigateur)','Sites en plusieurs pages, adaptés au mobile','Site e-commerce avec panier en JavaScript']],['Développement d\'applications',['Java : programmation objet','Python, C et C++','Interfaces graphiques avec Swing','Algorithmique','Travail en binôme']],['Données, systèmes et réseaux',['SQL et PostgreSQL','Modélisation de bases de données','Systèmes et réseaux','Client-serveur avec sockets et threads','Moteur de recherche TF-IDF']],['Back-end et mise en ligne',['Node.js et Express','API REST','Authentification : JWT, bcrypt','Sécurité web : Helmet, limite de tentatives','Application installable (PWA)','Tests automatisés','Git, GitHub, mise en ligne sur Render']],['Électronique',['Électronique analogique et numérique','Acquisition et conditionnement du signal','Travaux pratiques en laboratoire']],['Gestion',['Comptabilité générale','Bulletins de paie','Fiscalité des charges, suivi des créances']],['Outils et langues',['VS Code, NetBeans','Word, Excel, PowerPoint','Français courant · anglais en progression']]];
+$('#skills').innerHTML=skills.map(s=>`<div class="sk rv"><h3><i></i>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- projets ---------- */
+const GH='https://github.com/mounoki-sophia/';
+const P={
+ cap:{t:'Cap, suivi de candidatures d\'alternance',m:'Projet personnel · 2026 · Node.js, Express, PostgreSQL',cover:'img/cap-tableau-de-bord.jpg',test:'lien',demo:'https://cap-ahfd.onrender.com',gh:'cap',
+  intro:'Une application web complète que j\'ai conçue pour ma propre recherche d\'alternance : elle suit chaque candidature, rappelle quand relancer et montre ce qui fonctionne. Elle est en ligne, installable sur téléphone, en français et en anglais.',
+  shots:[['img/cap-tableau-de-bord.jpg','tableau de bord','Le tableau de bord : relances du jour, prochains entretiens et dernières candidatures.'],['img/cap-kanban.jpg','kanban','Les candidatures en colonnes, à déplacer par glisser-déposer pour changer leur statut.'],['img/cap-fiche.jpg','fiche','La fiche d\'une candidature, avec ses entretiens et son historique automatique.'],['img/cap-mode-sombre.jpg','mode sombre','Le mode sombre, sur toute l\'application.']],
+  did:['Serveur Node.js et Express avec une API REST : ajout, modification, recherche et suppression des candidatures','Base PostgreSQL (4 tables), avec une base intégrée en local pour lancer le projet sans rien installer','Comptes sécurisés : mots de passe hachés (bcrypt), connexion par jeton (JWT), limite de tentatives, chaque utilisateur ne voit que ses données','Préremplissage depuis le lien d\'une offre : le serveur lit l\'annonce et remplit l\'entreprise, le poste, la ville et le salaire','Relances automatiques, statistiques (taux de réponse, délai moyen), import et export CSV pour Excel','Application installable (PWA), mode sombre, interface en français et en anglais','26 tests automatisés, et mise en ligne sur Render avec une base PostgreSQL hébergée'],
+  tags:['Node.js','Express','PostgreSQL','API REST','JWT','PWA','Tests'],learn:'Construire une application de bout en bout, du serveur à l\'interface, puis la mettre en ligne : la sécuriser, la tester et en faire un outil que j\'utilise vraiment au quotidien.',how:'La démo s\'ouvre dans un nouvel onglet. Cliquez sur « Voir la démo » : un compte d\'exemple est créé à chaque visite, sans inscription. Le site est sur un hébergement gratuit, le premier chargement peut prendre une minute.'},
+ coupsfrancs:{t:'Coups francs en 3D',m:'L2 · 2026-2027 · en binôme avec Grapudi Lukawu',cover:'img/cf-tir.jpg',test:'jeu',
+  intro:'Une série de cinq coups francs face à un mur de joueurs et un gardien, modélisée et animée en 3D avec Three.js. Le trou visé et l\'issue de chaque tir sont tirés au hasard : but, arrêt du gardien, ou ballon contré par le mur.',
+  shots:[['img/cf-tir.jpg','tir','Le ballon contourne le mur en suivant une courbe de Bézier.'],['img/cf-trajectoire.jpg','trajectoire','Les points de contrôle des courbes s\'affichent pour comprendre la trajectoire.'],['img/cf-interface.jpg','interface','Tableau des résultats en direct, score et menu de réglages.']],
+  did:['Cage aux dimensions réglementaires, coins arrondis sans cassure (continuité G1) et filet percé de 4 trous','Mur de 5 mannequins en surfaces de révolution, et un gardien qui plonge','Trajectoires en courbes de Bézier quadratiques et cubiques raccordées, chocs avec le mur','Détection du passage du ballon dans un trou, image par image','Score en direct et menu de réglages : caméra, éclairage, ballon, trajectoires'],
+  tags:['JavaScript','Three.js','HTML','CSS','Binôme'],learn:'Organiser un vrai projet à deux : se répartir les modules (cage, mur, gardien, trajectoires, logique de jeu) et les assembler proprement.',play:'jeux/coupsfrancs/HTML/index.html',how:'Ouvrez « Lancer de tirs » dans le menu de droite, puis lancez les 5 tirs.',gh:'coups-francs-3d',duo:1},
+ shopbag:{t:'Shop Bag, boutique en ligne',m:'Projet web · en binôme avec Grapudi Lukawu',cover:'img/sb-accueil.jpg',test:'site',
+  intro:'Le site complet d\'une boutique de vêtements et d\'accessoires : accueil, catalogue par catégorie, fiches produits, panier, inscription et connexion. Entièrement en HTML, CSS et JavaScript, sans bibliothèque.',
+  shots:[['img/sb-accueil.jpg','accueil','La page d\'accueil avec les nouveautés et la vidéo des produits.'],['img/sb-produit.jpg','fiche produit','Choix de la taille et de la quantité avant l\'ajout au panier.'],['img/sb-panier.jpg','panier','Le panier : quantités modifiables, suppression et total calculé.']],
+  did:['19 pages reliées : accueil, catalogue, 4 catégories, 10 fiches produits, panier, inscription, connexion','Panier fonctionnel en JavaScript : taille obligatoire, quantité, compteur sur l\'icône, modification, suppression et total','Panier conservé d\'une page à l\'autre grâce au stockage du navigateur (localStorage)','Formulaires vérifiés : champs obligatoires, format de l\'e-mail et du téléphone, mot de passe de 8 caractères minimum, confirmation','Lecteurs audio et vidéo avec boutons personnalisés, date et heure en direct','Affichage adapté au mobile'],
+  tags:['HTML','CSS','JavaScript','localStorage','Binôme'],learn:'Penser un site du point de vue du client : un parcours clair du catalogue jusqu\'au panier, et des formulaires qui expliquent ce qui ne va pas au lieu de bloquer sans rien dire.',play:'jeux/shopbag/index.html',how:'Parcourez le catalogue, ouvrez une fiche produit, choisissez une taille et ajoutez l\'article au panier. Aucun paiement n\'est effectué : c\'est une boutique fictive.',gh:'shop-bag',duo:1},
+ coiffeur:{t:'Site vitrine pour un salon de coiffure',m:'Projet personnel · 2026 · HTML, CSS, JavaScript',cover:'img/cc-accueil.jpg',test:'site',
+  intro:'Un site vitrine de 6 pages que j\'ai conçu comme proposition pour un salon de coiffure de Dijon : prestations et tarifs, réservation, avis, galerie et accès. La démo ci-dessous utilise un salon fictif, « Studio Tondeuse », avec des illustrations à la place des photos, en attendant l\'accord du salon.',
+  shots:[['img/cc-accueil.jpg','accueil','L\'accueil, avec l\'enseigne « Ouvert / Fermé » calculée à l\'heure de Dijon.'],['img/cc-prestations.jpg','prestations','Les tarifs, filtrables par catégorie.'],['img/cc-galerie.jpg','galerie','La galerie en grille, adaptée à chaque écran.']],
+  did:['6 pages dans un seul fichier, avec une adresse par page (#/prestations…) et une navigation sans rechargement','Enseigne « Ouvert / Fermé » calculée en direct à l\'heure de Dijon, même si le visiteur est dans un autre fuseau horaire','Tarifs générés depuis un tableau de données et filtrables par catégorie : coupes, barbe, soins','Réservation prévue avec un agenda Google Agenda intégré (désactivé dans la démo)','Boutons « Contact » et « Réserver » fixés en bas de l\'écran sur mobile','Navigation au clavier et animations réduites respectées pour l\'accessibilité'],
+  tags:['HTML','CSS','JavaScript','Responsive','Accessibilité'],learn:'Concevoir pour un vrai commerce : partir de ses besoins (horaires, tarifs, réservation), et organiser le code pour que le contenu se modifie facilement, au même endroit.',play:'jeux/coiffeur/index.html',how:'Parcourez les pages, filtrez les tarifs par catégorie et regardez l\'enseigne « Ouvert / Fermé ». Le salon est fictif : aucune réservation n\'est enregistrée.'},
+ indexeur:{t:'Moteur de recherche de fichiers',m:'L2 · 2025-2026 · Java · client-serveur',cover:'img/idx.jpg',test:'idx',
+  intro:'Un serveur Java qui parcourt un dossier, indexe les mots de chaque fichier (texte, PDF et métadonnées des photos) et répond aux recherches de plusieurs clients connectés en même temps. Les résultats sont classés par pertinence avec le score TF-IDF.',
+  did:['Architecture client-serveur avec des sockets, un thread par client connecté','Indexation en parallèle : un thread par fichier, et un index sauvegardé sur disque','Classement des résultats par pertinence avec le score TF-IDF','Mots vides ignorés (stop-words), annotations, détection des doublons par empreinte SHA-256','Récupération d\'un fichier depuis le serveur, encodé en Base64'],
+  tags:['Java','Sockets','Threads','TF-IDF','Client-serveur'],gh:'moteur-recherche-fichiers',learn:'Faire communiquer plusieurs programmes sur le réseau et gérer plusieurs utilisateurs en même temps sans corrompre les données. Après relecture, j\'ai aussi corrigé une faille de sécurité et rendu la recherche insensible aux accents.'},
+ curling:{t:'Curling en 3D',m:'L2 · 2025-2026 · informatique graphique',cover:'img/curling-visee.jpg',test:'jeu',
+  intro:'Un jeu de curling en 3D qui tourne directement dans le navigateur : une mène complète avec cinq lancers par équipe, construite avec Three.js.',
+  shots:[['img/curling-visee.jpg','visée','La trajectoire courbe est calculée avant le tir.'],['img/curling-lancer.jpg','lancer','La pierre glisse, le balai l\'accompagne.'],['img/curling-partie.jpg','trajectoire','La courbe de Bézier qui guide la pierre.']],
+  did:['Pierres construites par surfaces de révolution, raccordées sans cassure (continuité G1)','Balai modélisé à partir de formes simples combinées','Tir droit ou courbe, calculé avec des courbes de Bézier','Menu de tir, collisions entre pierres et score en direct'],
+  tags:['JavaScript','Three.js','HTML','CSS'],learn:'Transformer des mathématiques (courbes, continuité) en un rendu fluide, et organiser mon code en classes.',gh:'curling-3d',play:'jeux/curling/html/index.html',how:'Choisissez un tir droit ou courbe dans le menu, puis cliquez sur « Lancer la pierre ».'},
+ puissance4:{t:'P4P, jeu dérivé du Puissance 4',m:'Java · Swing · en cours de développement',cover:'img/p4-original.jpg',test:'',
+  intro:'Puissance 4 Plus : un jeu de plateau à deux joueurs inspiré du Puissance 4, avec ses propres règles. Sur un plateau de 4 × 4 cases, les galets s\'empilent : 8 galets clairs, 8 foncés et 8 orangés neutres, dont 2 posés dans chaque coin au départ. Développé en Java avec la bibliothèque graphique Swing.',
+  shots:[['img/p4-original.jpg','P4P · fenêtre de jeu','La fenêtre de jeu : les deux joueurs, le plateau de 4 × 4 piles (galet du sommet en haut, pile en dessous) et les galets à déposer.']],
+  did:['Gestion des joueurs : ajout d\'un joueur avec son pseudo et sa photo, sélection, consultation','Suivi de chaque joueur : niveau, adversaires rencontrés et résultats des parties','Fenêtre de jeu avec les deux joueurs, leurs couleurs, leurs avatars et les galets à déposer','Plateau de 4 × 4 piles de galets créé dynamiquement, avec les classes Case et Plateau','Historique des parties (classes Partie et LesParties) pour le classement et les scores','Règles de placement et fin de partie : en cours de développement'],
+  gh:'p4p-puissance4-plus',tags:['Java','Swing','Programmation objet','NetBeans'],learn:'Structurer une application en classes (joueur, liste de joueurs, fenêtres de dialogue) et construire une interface graphique pensée pour l\'utilisateur.'},
+ gestion:{t:'Gestion de projets et de tâches',m:'L2 · 2025-2026 · bases de données',cover:null,test:'sql',
+  intro:'Une application Java reliée à une base PostgreSQL pour suivre les projets d\'une entreprise : qui travaille sur quoi, combien de temps, et à quel coût.',
+  did:['Modèle de 8 tables liées : postes, utilisateurs, clients, projets, tâches, affectations, contributions, factures','Règles de cohérence : dates valides, statuts autorisés, coûts positifs','Connexion Java ↔ PostgreSQL avec JDBC','Menu de 5 analyses : projets chargés, heures par personne, dépassements, écart prévu/réel, coût par projet'],
+  gh:'gestion-projets-sql',tags:['Java','SQL','PostgreSQL','JDBC'],learn:'Le projet où mes deux formations se rejoignent : coût horaire, facturation et suivi du temps, mis en base de données.'}
+};
+const schema=()=>{const b=[['Poste',10,20],['Utilisateur',150,20],['Client',290,20],['Affectation',10,110],['Projet',150,110],['Facture',290,110],['Contribution',10,200],['Tâche',150,200]];
+ return `<svg viewBox="0 0 420 270" style="width:100%;height:100%;display:block;background:#0f1218"><g fill="none" stroke="#8b9cff" stroke-width="1.5" opacity=".7"><path d="M130 43H150M190 66L90 110M130 133H150M330 66L250 110M270 133H290M210 156V200M150 223H130M70 66V110"/></g>${b.map(x=>`<rect x="${x[1]}" y="${x[2]}" width="120" height="46" rx="10" fill="${x[0]=='Projet'?'#8b9cff':'#151924'}" stroke="${x[0]=='Projet'?'#8b9cff':'#ffffff30'}"/><text x="${x[1]+60}" y="${x[2]+28}" text-anchor="middle" style="font:500 13px JB,monospace;fill:${x[0]=='Projet'?'#0b0d12':'#d9dcef'}">${x[0]}</text>`).join('')}</svg>`};
+const shot=(src,t,alt)=>`<div class="shot"><div class="bar"><i></i><i></i><i></i>${esc(t)}</div><img src="${src}" alt="${esc(alt)}" loading="lazy"></div>`;
+{const n=document.getElementById('nbtest');if(n)n.textContent=Object.values(P).filter(p=>p.test).length}
+const tlab={lien:'testable en ligne',site:'testable en ligne',jeu:'jouable en ligne',p4:'jouable en ligne',sql:'testable en ligne',idx:'testable en ligne','':'en cours'};
+$('#plist').innerHTML=Object.entries(P).map(([k,p])=>`<a class="pc rv" href="#${k}"><div class="cov">${p.cover?`<img src="${p.cover}" alt="">`:schema()}<span class="live"><i></i>${tlab[p.test]}</span></div><div class="t"><small>${p.m}</small><b>${p.t}</b><p>${p.intro.split('. ')[0]}.</p><div style="margin-top:6px">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div><span class="go">${p.test?'voir, tester et lire le code →':'voir le projet et lire le code →'}</span></div></a>`).join('');
+
+/* ---------- code protégé ---------- */
+let CODE=null;
+const getCode=()=>CODE||(CODE=fetch('data.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const b=atob(t.trim()),k='Sm-2026-portfolio',u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);return JSON.parse(new TextDecoder().decode(u))}));
+const bloque=e=>{if(e.target.closest&&e.target.closest('.code')){e.preventDefault();const m=$('#cmsg');if(m)m.textContent='Code en lecture seule · © Sophia Mounoki'}};
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,bloque));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','a','s','u','p','x'].includes(e.key.toLowerCase())&&location.hash.length>1&&P[location.hash.slice(1)]){e.preventDefault()}});
+
+/* ---------- Puissance 4 web ---------- */
+function puissance4(){
+ const cv=$('#p4c'),g=cv.getContext('2d'),R=6,C=7,col=['','#ff5d5d','#ffc83d'];
+ let G,tour,fin,anim=null,survol=-1,mode='2j',score=[0,0,0],alig=null;
+ const dpr=Math.max(1,devicePixelRatio||1);
+ function taille(){const w=cv.clientWidth;cv.width=w*dpr;cv.height=w*(R+1)/C*dpr;draw()}
+ function neuf(){G=[...Array(R)].map(()=>Array(C).fill(0));tour=1;fin=false;alig=null;msg();draw()}
+ function msg(t){$('#p4msg').textContent=t||(tour==1?'Au tour du joueur rouge':(mode=='ia'?'L\'ordinateur réfléchit…':'Au tour du joueur jaune'));$('#sc1').textContent=score[1];$('#sc2').textContent=score[2]}
+ function libre(c){for(let r=R-1;r>=0;r--)if(!G[r][c])return r;return -1}
+ function gagne(r,c,j,H=G){for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let a=[[r,c]];for(const s of[1,-1]){let i=r+dr*s,k=c+dc*s;while(i>=0&&i<R&&k>=0&&k<C&&H[i][k]==j){a.push([i,k]);i+=dr*s;k+=dc*s}}if(a.length>=4)return a}return null}
+ function jouer(c){if(fin||anim)return;const r=libre(c);if(r<0){msg('Colonne pleine, choisissez-en une autre.');return}
+  const j=tour;anim={c,r,j,y:-1};const t0=performance.now();
+  (function f(t){anim.y=Math.min(r,-1+(t-t0)/1000*14);draw();if(anim.y<r&&!calm)requestAnimationFrame(f);else{G[r][c]=j;anim=null;apres(r,c,j)}})(t0)}
+ function apres(r,c,j){const a=gagne(r,c,j);
+  if(a){alig=a;fin=true;score[j]++;draw();msg(j==1?'Le joueur rouge a gagné !':(mode=='ia'?'L\'ordinateur a gagné !':'Le joueur jaune a gagné !'));return}
+  if(G[0].every(v=>v)){fin=true;score[0]++;draw();msg('Match nul : la grille est pleine.');return}
+  tour=3-j;msg();draw();if(mode=='ia'&&tour==2)setTimeout(()=>jouer(ia()),450)}
+ function ia(){const ok=[...Array(C).keys()].filter(c=>libre(c)>=0);
+  for(const j of[2,1])for(const c of ok){const r=libre(c);G[r][c]=j;const w=gagne(r,c,j);G[r][c]=0;if(w)return c}
+  const sur=ok.filter(c=>{const r=libre(c);if(r==0)return true;G[r][c]=2;G[r-1][c]=1;const w=gagne(r-1,c,1);G[r-1][c]=0;G[r][c]=0;return!w});
+  const L=sur.length?sur:ok;L.sort((a,b)=>Math.abs(3-a)-Math.abs(3-b)+(Math.random()-.5)*1.5);return L[0]}
+ function draw(){const W=cv.width,t=W/C,m=t*.12;g.clearRect(0,0,W,cv.height);
+  if(!fin&&!anim&&survol>=0&&!(mode=='ia'&&tour==2)){g.fillStyle=col[tour];g.beginPath();g.arc(survol*t+t/2,t/2,t/2-m,0,7);g.fill()}
+  if(anim){g.fillStyle=col[anim.j];g.beginPath();g.arc(anim.c*t+t/2,(anim.y+1)*t+t/2,t/2-m,0,7);g.fill()}
+  g.fillStyle='#2b3cc7';g.beginPath();g.roundRect?g.roundRect(0,t,W,t*R,t*.25):g.rect(0,t,W,t*R);g.fill();
+  if(survol>=0&&!fin){g.fillStyle='#ffffff10';g.fillRect(survol*t,t,t,t*R)}
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const v=G[r][c];g.fillStyle=v?col[v]:'#0b0d12';g.beginPath();g.arc(c*t+t/2,(r+1)*t+t/2,t/2-m,0,7);g.fill()}
+  if(anim){g.save();g.beginPath();g.rect(0,t,W,t*R);g.clip();g.fillStyle=col[anim.j];g.beginPath();g.arc(anim.c*t+t/2,(anim.y+1)*t+t/2,t/2-m,0,7);g.fill();g.restore()}
+  if(alig){g.strokeStyle='#fff';g.lineWidth=t*.07;alig.forEach(([r,c])=>{g.beginPath();g.arc(c*t+t/2,(r+1)*t+t/2,t/2-m,0,7);g.stroke()})}}
+ const colX=e=>{const b=cv.getBoundingClientRect();return Math.floor((e.clientX-b.left)/b.width*C)};
+ cv.addEventListener('mousemove',e=>{survol=colX(e);draw()});cv.addEventListener('mouseleave',()=>{survol=-1;draw()});
+ cv.addEventListener('click',e=>{if(mode=='ia'&&tour==2)return;jouer(colX(e))});
+ cv.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='7'){jouer(+e.key-1)}});
+ $('#p4new').addEventListener('click',neuf);
+ $$('#p4mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('#p4mode button').forEach(x=>x.classList.toggle('on',x==b));score=[0,0,0];$('#p4n2').textContent=mode=='ia'?'Ordinateur':'Joueur jaune';neuf()}));
+ const ro=new ResizeObserver(taille);ro.observe(cv);neuf();
+}
+
+/* ---------- terminal SQL ---------- */
+function terminal(){
+ const users=['Gaath Reston','Marie Durand','Sophie Martin','Lucas Bernard','Emma Petit'];
+ const Q2={1:['Refonte site web TechCorp      : 50.00 heures'],2:['App mobile GreenEnergy         : 20.00 heures','Plateforme StartupXYZ          : 15.00 heures'],3:['Refonte site web TechCorp      : 62.00 heures'],4:['Plateforme StartupXYZ          : 10.00 heures'],5:['App mobile GreenEnergy         : 30.00 heures']};
+ const R={1:['Projets avec le plus de tâches',['Refonte site web TechCorp      : 4 tâches','App mobile GreenEnergy         : 3 tâches','Plateforme StartupXYZ          : 2 tâches']],
+  3:['Utilisateurs dépassant le temps estimé',['Lucas Bernard sur \'Cadrage du projet\' : estimé 8.0h, réel 10.0h (Dépassement : +2.0h)','Sophie Martin sur \'Maquette UX homepage\' : estimé 20.0h, réel 22.0h (Dépassement : +2.0h)']],
+  4:['Différentiel Prévisionnel / Réel par projet',['Plateforme StartupXYZ     : Prévu 33.0h  | Réel 25.0h  | Différence : -8.0h','Refonte site web TechCorp : Prévu 130.0h | Réel 112.0h | Différence : -18.0h','App mobile GreenEnergy    : Prévu 100.0h | Réel 50.0h  | Différence : -50.0h']],
+  5:['Coût des projets (Accompli vs Restant)',['App mobile GreenEnergy    : Accompli 660.00 €  | Restant 5060.00 € | Total 5720.00 €','Plateforme StartupXYZ     : Accompli 910.00 €  | Restant 2062.50 € | Total 2972.50 €','Refonte site web TechCorp : Accompli 3449.00 € | Restant 6420.00 € | Total 9869.00 €']]};
+ const out=$('#tout');let q=Promise.resolve();
+ const menu='<span class="h">=============================================\n   SYSTÈME DE GESTION DE TÂCHES\n=============================================</span>\n1. Projets avec le plus de tâches\n2. Cumul d\'heures d\'un utilisateur par projet\n3. Utilisateurs dépassant le temps estimé\n4. Différentiel prévisionnel/réel par projet\n5. Coût de chaque projet\n0. Quitter\n';
+ const ecrire=(html,lent)=>q=q.then(()=>new Promise(res=>{if(!lent||calm){out.insertAdjacentHTML('beforeend',html);out.scrollTop=out.scrollHeight;res();return}
+  const tmp=document.createElement('span');out.appendChild(tmp);const txt=html;let i=0;(function f(){i=Math.min(txt.length,i+3);tmp.textContent=txt.slice(0,i);out.scrollTop=out.scrollHeight;if(i<txt.length)setTimeout(f,8);else res()})()}));
+ out.innerHTML='';ecrire('$ java -cp .:postgresql.jar Main\n<span class="g">Connexion à PostgreSQL réussie.</span>\n\n'+menu);
+ $$('#tbtns button[data-q]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.q;
+  if(n==2){const id=+$('#tuser').value;ecrire(`<span class="y">Votre choix : 2</span>\nEntrez l'ID de l'utilisateur : ${id}\n`);ecrire(`--- Q2 : Cumul d'heures par projet pour ${users[id-1]} (ID ${id}) ---\n`+Q2[id].map(l=>'- '+l).join('\n')+'\n\n',true)}
+  else{ecrire(`<span class="y">Votre choix : ${n}</span>\n`);ecrire(`--- Q${n} : ${R[n][0]} ---\n`+R[n][1].map(l=>'- '+l).join('\n')+'\n\n',true)}}));
+ $('#tclear').addEventListener('click',()=>{q=Promise.resolve();out.innerHTML='';ecrire(menu)});
+ $('#tuser').innerHTML=users.map((u,i)=>`<option value="${i+1}">${i+1} · ${u}</option>`).join('');
+}
+
+/* ---------- moteur de recherche (port JS de l'Indexeur Java) ---------- */
+let IDX=null;
+function indexeurDemo(){
+ const out=$('#iout'),inp=$('#iin');
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const dec=t=>norm(t).split(/[^a-z0-9]+/);
+ const put=(t,cls)=>{const sp=document.createElement('span');if(cls)sp.className=cls;sp.textContent=t;out.appendChild(sp);out.scrollTop=out.scrollHeight};
+ (IDX||(IDX=fetch('idx-data.json').then(r=>r.json()))).then(D=>{
+  let stop=new Set(D.stop.map(norm)),index,total,annot={};
+  const indexer=()=>{index={};total={};for(const[f,txt]of Object.entries(D.files)){let n=0;for(const m of dec(txt)){if(m.length<=2||stop.has(m))continue;n++;(index[m]||(index[m]={}))[f]=(index[m][f]||0)+1}total[f]=n}
+   let n=0;for(const[m,c]of Object.entries(D.photo)){if(stop.has(m))continue;(index[m]||(index[m]={}))['photo.jpg']=c;n+=c}total['photo.jpg']=n};
+  indexer();
+  const N=()=>Object.keys(total).length,tf=(m,f)=>index[m][f]/total[f],idf=m=>Math.log(N()/Object.keys(index[m]).length);
+  const aide=`Commandes disponibles :
+  RECHERCHER <mot>          - Rechercher un mot
+  RECHERCHER_MULTI <mots>   - Rechercher plusieurs mots
+  DOUBLONS                  - Detecter les doublons
+  RECUPERER <fichier>       - Telecharger un fichier
+  ANNOTER <fichier> <mots>  - Annoter un fichier
+  AJOUT_STOPWORD <mot>      - Ajouter un stop-word
+  SUPPR_STOPWORD <mot>      - Supprimer un stop-word
+  REINDEXER                 - Reindexer
+  AIDE                      - Afficher cette aide
+  QUITTER                   - Se deconnecter`;
+  const cmd=c=>{const p=c.trim().split(/\s+/);const a=(p.shift()||'').toUpperCase(),arg=p.join(' ');
+   switch(a){
+    case'':return'Commande vide. Tapez AIDE pour la liste des commandes.';
+    case'AIDE':return aide;
+    case'RECHERCHER':{if(!arg)return'Erreur : precisez un mot a rechercher.';const m=norm(arg);if(!index[m])return`Aucun resultat pour "${m}".`;
+     const fs=Object.keys(index[m]).sort((x,y)=>tf(m,y)-tf(m,x));return`Resultats pour "${m}" :\n`+fs.map(f=>`  - ${f} (occurrences: ${index[m][f]}, TF-IDF: ${(tf(m,f)*idf(m)).toFixed(4)})`).join('\n')}
+    case'RECHERCHER_MULTI':{if(!arg)return'Erreur : precisez les mots a rechercher.';const sc={};for(const m of dec(arg)){if(!index[m])continue;const i=idf(m);for(const f in index[m])sc[f]=(sc[f]||0)+tf(m,f)*i}
+     const e=Object.entries(sc).sort((x,y)=>y[1]-x[1]);if(!e.length)return`Aucun resultat pour "${arg}".`;return`Resultats pour "${arg}" :\n`+e.map(([f,v])=>`  - ${f} (score: ${v.toFixed(4)})`).join('\n')}
+    case'DOUBLONS':{const g={};for(const[f,t]of Object.entries(D.files))(g[t]||(g[t]=[])).push(f);const d=Object.values(g).filter(x=>x.length>1);return d.length?d.map(x=>'Doublons trouves :\n'+x.map(f=>'  - '+f).join('\n')).join('\n'):'Aucun doublon detecte.'}
+    case'RECUPERER':{if(!arg)return'Erreur : precisez le nom du fichier.';if(/[\\/]|\.\./.test(arg))return'Erreur : acces refuse.';if(arg=='photo.jpg')return'Fichier recu : photo.jpg (image, non affichee dans cette demo).';if(!D.files[arg])return'Erreur : fichier introuvable.';
+     return`Fichier recu et sauvegarde : telechargements/${arg}\nTaille : ${new TextEncoder().encode(D.files[arg]).length} octets\n--- contenu ---\n${D.files[arg].trim()}`}
+    case'ANNOTER':{const q=arg.split(/\s+/);if(q.length<2)return'Erreur : precisez le fichier et les mots cles.';const f=q.shift();if(!(f in total))return`Erreur : le fichier "${f}" n'est pas indexe.`;let n=0;for(const m of dec(q.join(' '))){if(m.length<=2)continue;(index[m]||(index[m]={}))[f]=(index[m][f]||0)+1;n++}total[f]+=n;return`Annotation ajoutee : ${n} mot(s) associe(s) a ${f}`}
+    case'AJOUT_STOPWORD':{if(!arg)return'Erreur : precisez le mot a ajouter.';stop.add(norm(arg));return`Stop-word ajoute : "${norm(arg)}" (total : ${stop.size})\nIl sera ignore a la prochaine commande REINDEXER.`}
+    case'SUPPR_STOPWORD':{if(!arg)return'Erreur : precisez le mot a supprimer.';return stop.delete(norm(arg))?`Stop-word supprime : "${norm(arg)}" (total : ${stop.size})`:`Stop-word introuvable : "${norm(arg)}"`}
+    case'REINDEXER':indexer();return'Reindexation terminee et index sauvegarde.';
+    case'QUITTER':return'Au revoir ! (rechargez la page pour vous reconnecter)';
+    default:return'Commande inconnue : '+a}};
+  const run=c=>{put('\n> '+c+'\n','y');put(cmd(c)+'\n')};
+  out.textContent='';put('=== Bienvenue sur le serveur d\'indexation ===\n','h');put(`${N()} fichiers indexes · ${Object.keys(index).length} mots dans l'index\n`,'g');put(aide+'\n');
+  $('#iform').addEventListener('submit',e=>{e.preventDefault();const v=inp.value;inp.value='';run(v)});
+  const ex=['RECHERCHER gâteau','RECHERCHER_MULTI java serveur','RECHERCHER congo','RECHERCHER samsung','DOUBLONS','RECUPERER voyage.txt','RECUPERER ../secret.txt'];
+  $('#ibtns').innerHTML=ex.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+  $('#ibtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
+  $('#ifiles').innerHTML=Object.keys(D.files).concat('photo.jpg').map(f=>`<button type="button" class="chip" style="cursor:pointer;min-height:36px">${f}</button>`).join('');
+  $('#ifiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.textContent,v=$('#iview');v.style.display='block';v.textContent=D.files[f]?D.files[f].trim():'Photo de test : seules ses métadonnées EXIF (marque, modèle, date, réglages) sont indexées. Les coordonnées GPS ont été retirées.'});
+ }).catch(()=>{out.textContent='La démonstration n\'a pas pu être chargée.'});
+}
+
+function showProject(k){
+ const p=P[k];let g='';
+ if(k=='gestion')g=`<div class="gal rv"><div><div class="shot"><div class="bar"><i></i><i></i><i></i>schéma de la base</div><div style="aspect-ratio:420/270">${schema()}</div></div><p class="cap">Les 8 tables et leurs liens.</p></div><div class="side"><div class="learn"><b>Données de test</b>4 postes, 5 utilisateurs, 3 clients, 3 projets et leurs tâches, chargés depuis un script SQL.</div></div></div>`;
+ else if(k=='indexeur')g=`<div class="gal rv"><div><div class="shot"><div class="bar"><i></i><i></i><i></i>architecture</div><svg viewBox="0 0 640 300" style="display:block;width:100%;background:#0f1218" role="img" aria-label="Trois clients reliés par sockets au serveur, qui utilise l'indexeur pour lire le dossier de fichiers">
+  <g style="font:500 13px JB,monospace" text-anchor="middle">${[40,120,200].map((y,i)=>`<rect x="20" y="${y}" width="130" height="50" rx="10" fill="#151924" stroke="#ffffff30"/><text x="85" y="${y+30}" fill="#d9dcef">Client ${i+1}</text><path d="M150 ${y+25} L250 150" stroke="#8b9cff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"><animate attributeName="stroke-dashoffset" values="20;0" dur="1s" repeatCount="indefinite"/></path>`).join('')}
+  <rect x="250" y="105" width="140" height="90" rx="12" fill="#8b9cff"/><text x="320" y="143" fill="#0b0d12" style="font-weight:700">Serveur</text><text x="320" y="165" fill="#0b0d12">1 thread / client</text>
+  <path d="M390 150H450" stroke="#7fe0c1" stroke-width="2"/><rect x="450" y="105" width="170" height="90" rx="12" fill="#151924" stroke="#7fe0c1"/><text x="535" y="143" fill="#7fe0c1" style="font-weight:700">Indexeur</text><text x="535" y="165" fill="#9aa1b3">TF-IDF · index.dat</text>
+  <path d="M535 195V235" stroke="#7fe0c1" stroke-width="2"/><rect x="460" y="235" width="150" height="44" rx="10" fill="#151924" stroke="#ffffff30"/><text x="535" y="262" fill="#d9dcef">test-data/</text>
+  <text x="200" y="285" fill="#9aa1b3">sockets TCP · port 5000</text></g></svg></div><p class="cap">Plusieurs clients interrogent le même serveur en même temps.</p></div><div class="side"><div class="learn"><b>Mes améliorations</b>Faille de sécurité corrigée sur la récupération de fichiers, recherche insensible aux accents, réindexation qui ne double plus l'index, empreintes fiables pour les PDF et les images.</div></div></div>`;
+ else g=`<div class="gal rv"><div>${shot(p.shots[0][0],p.shots[0][1],p.shots[0][2])}<p class="cap">${p.shots[0][2]}</p></div><div class="side">${p.shots.slice(1).map(s=>`<div>${shot(s[0],s[1],s[2])}<p class="cap">${s[2]}</p></div>`).join('')}</div></div>`;
+ let test='';
+ if(p.test=='jeu'||p.test=='site')test=`<div class="testz rv" id="tester"><span class="kicker">// tester</span><h2>${p.test=='site'?(k=='coiffeur'?'Visitez le site':'Visitez la boutique'):'Jouez au jeu'}</h2><p>${p.how}</p><div id="playz"><div class="launch" style="background-image:url(${p.cover})"><button class="btn go" id="playb" type="button">${p.test=='site'?'Ouvrir le site':'Lancer le jeu'}</button></div></div></div>`;
+ if(p.test=='lien')test=`<div class="testz rv" id="tester"><span class="kicker">// tester</span><h2>Essayez l'application</h2><p>${p.how}</p><div class="launch" style="background-image:url(${p.cover})"><a class="btn go" href="${p.demo}" target="_blank" rel="noopener">Ouvrir la démo ↗</a></div></div>`;
+ if(p.test=='p4')test=`<div class="testz rv" id="tester"><span class="kicker">// tester</span><h2>Jouez au Puissance 4</h2><p>Cliquez sur une colonne pour y faire tomber votre galet. Alignez-en 4 pour gagner. Version web fidèle aux règles de l'application Java.</p>
+  <div class="p4"><canvas id="p4c" tabindex="0" aria-label="Grille de Puissance 4 : cliquez sur une colonne, ou utilisez les touches 1 à 7"></canvas>
+  <div class="p4side"><div class="seg" id="p4mode"><button class="on" data-m="2j" type="button">2 joueurs</button><button data-m="ia" type="button">Contre l'ordinateur</button></div>
+  <div class="pl"><i style="background:#ff5d5d"></i>Joueur rouge<small id="sc1">0</small></div><div class="pl"><i style="background:#ffc83d"></i><span id="p4n2">Joueur jaune</span><small id="sc2">0</small></div>
+  <div id="p4msg" aria-live="polite"></div><button class="btn go" id="p4new" type="button">Nouvelle partie</button></div></div></div>`;
+ if(p.test=='idx')test=`<div class="testz rv" id="tester"><span class="kicker">// tester</span><h2>Essayez le moteur de recherche</h2><p>Vous êtes connecté au serveur comme un client. Tapez une commande, ou cliquez sur un exemple. La recherche utilise le même calcul TF-IDF que le programme Java, sur ses fichiers de test.</p>
+  <div class="tbtns" id="ibtns"></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i>client · connecté à localhost:5000</div><pre id="iout" style="height:360px"></pre><form id="iform" style="display:flex;border-top:1px solid #ffffff14"><span style="padding:12px 0 12px 16px;font:500 15px JB,monospace;color:#7fe0c1">&gt;</span><input id="iin" autocomplete="off" spellcheck="false" aria-label="Commande" placeholder="RECHERCHER chocolat" style="flex:1;min-height:48px;background:transparent;border:0;color:#d9dcef;font:16px JB,monospace;padding:0 12px;outline:none"></form></div>
+  <div style="margin-top:18px"><span class="kicker">// fichiers indexés</span><div id="ifiles" style="display:flex;flex-wrap:wrap;gap:8px"></div><pre id="iview" style="display:none;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.7 JB,monospace;white-space:pre-wrap"></pre></div></div>`;
+ if(p.test=='sql')test=`<div class="testz rv" id="tester"><span class="kicker">// tester</span><h2>Essayez le programme</h2><p>Choisissez une analyse, comme dans le menu de l'application. Les résultats affichés sont ceux produits par le vrai programme sur la base de test.</p>
+  <div class="tbtns" id="tbtns"><button data-q="1" type="button">1 · Projets les plus chargés</button><span style="display:flex;gap:6px"><select id="tuser" aria-label="Utilisateur"></select><button data-q="2" type="button">2 · Heures par projet</button></span><button data-q="3" type="button">3 · Dépassements</button><button data-q="4" type="button">4 · Prévu / réel</button><button data-q="5" type="button">5 · Coût des projets</button><button id="tclear" type="button">Effacer</button></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i>terminal · gestion_taches</div><pre id="tout"></pre></div></div>`;
+ $('#pdet').innerHTML=`<div class="phead"><div class="wrap"><div class="path"><a href="#accueil">~</a> / <a href="#projets">projets</a> / ${k}</div><h1>${p.t}</h1><p>${p.m}</p><div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">${p.test?`<a class="btn go" href="#${k}" id="gotest">Tester le projet</a>`:''}<a class="btn" href="#${k}" id="gocode">Lire le code</a>${p.gh?`<a class="btn" href="${GH}${p.gh}" target="_blank" rel="noopener">Voir sur GitHub ↗</a>`:''}</div></div></div>
+ <section class="sec"><div class="wrap">${g}
+ <div class="det rv"><div><p style="font-size:18.5px">${p.intro}</p><h3 style="margin:24px 0 12px">Ce qui a été réalisé</h3><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul><div>${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+ <div><div class="learn"><b>Ce que j'en retiens</b>${p.learn}</div></div></div>
+ ${test}
+ <div class="code rv" id="codez"><span class="kicker">// code source</span><h2>Lire le code</h2><p>${p.duo?'Le code de notre projet en binôme':'Mon code'}, fichier par fichier, en lecture seule.</p>
+ <div class="tabs" id="ctabs"></div><div class="box"><div class="bar"><span id="cname"></span><span id="cmsg"></span></div><div class="scr" id="cscr"><pre class="gut" id="cgut" aria-hidden="true"></pre><pre id="cpre">Chargement du code…</pre></div><div class="wm"></div></div>
+ <p class="legal">© ${new Date().getFullYear()} ${p.duo?'Sophia Mounoki et Grapudi Lukawu':'Sophia Mounoki'}. Code présenté en lecture seule : toute copie ou réutilisation est interdite sans ${p.duo?'notre':'mon'} accord.</p></div>
+ </div></section>`;
+ if($('#gotest'))$('#gotest').addEventListener('click',e=>{e.preventDefault();$('#tester').scrollIntoView({behavior:calm?'auto':'smooth'})});
+ $('#gocode').addEventListener('click',e=>{e.preventDefault();$('#codez').scrollIntoView({behavior:calm?'auto':'smooth'})});
+ const pb=$('#playb');if(pb)pb.addEventListener('click',()=>{$('#playz').innerHTML=`<div class="shot"><div class="bar"><i></i><i></i><i></i>${esc(p.t)} · en direct</div><iframe class="play${p.test=='site'?' site':''}" title="${esc(p.t)}" src="${p.play}"></iframe></div>`});
+ if(p.test=='p4')puissance4();if(p.test=='sql')terminal();if(p.test=='idx')indexeurDemo();
+ getCode().then(all=>{const files=all[k];let cur=0;
+  const draw=()=>{const f=files[cur];$('#cname').textContent=f.n+' · '+f.c.split('\n').length+' lignes';
+   let h;try{h=window.hljs?hljs.highlight(f.c,{language:f.l==='html'?'xml':f.l}).value:esc(f.c)}catch(e){h=esc(f.c)}
+   $('#cpre').innerHTML=h;$('#cgut').textContent=f.c.split('\n').map((_,i)=>i+1).join('\n');$('#cscr').scrollTop=0;
+   $('#ctabs').innerHTML=files.map((x,i)=>`<button type="button" data-i="${i}" class="${i==cur?'on':''}">${esc(x.n)}</button>`).join('');$('#cmsg').textContent='lecture seule'};
+  $('#ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}});draw();
+ }).catch(()=>{$('#cpre').textContent='Le code n\'a pas pu être chargé.'});
+ observe();
+}
+
+/* ---------- apparitions au défilement ---------- */
+let io=null;
+function observe(){if(calm||!('IntersectionObserver' in window)){$$('.rv').forEach(e=>e.classList.add('in'));return}
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.page.on .rv:not(.in)').forEach(e=>io.observe(e))}
+
+/* ---------- navigation ---------- */
+function route(){
+ const h=(location.hash||'#accueil').slice(1);
+ const isP=h in P, name=isP?'projet':(pages.some(p=>p[0]==h)?h:'accueil');
+ $$('.page').forEach(e=>e.classList.toggle('on',e.dataset.page==name));
+ $$('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.m==(isP?'projets':name)));
+ if(isP)showProject(h);
+ if(name=='formation')jouerFrise();
+ document.title=(isP?P[h].t:(pages.find(p=>p[0]==name)||[])[1])+' · Sophia Mounoki';
+ window.scrollTo(0,0);observe();
+}
+window.addEventListener('hashchange',route);route();
+
+/* ---------- CV ---------- */
+let DL=null;
+try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+$('#cvdl').addEventListener('click',async e=>{if(!DL)return;e.preventDefault();const m=$('#cvmsg');
+ try{const r=await fetch('cv-sophia-mounoki.pdf');const b=await r.blob();await DL.save({filename:'CV-Sophia-Mounoki.pdf',data:b});m.textContent='CV téléchargé.'}
+ catch(err){if(err&&err.code=='declined'){m.textContent='Téléchargement annulé.'}else{window.open('cv-sophia-mounoki.pdf','_blank');m.textContent='Le CV s\'ouvre dans un nouvel onglet.'}}});
+
+/* ---------- contact ---------- */
+$('#copy').addEventListener('click',()=>{const o=$('#copied');try{navigator.clipboard.writeText('sophiamounoki.10@gmail.com').then(()=>o.textContent='Adresse copiée.',()=>o.textContent='Copie impossible : sélectionnez l\'adresse ci-dessus.')}catch(e){o.textContent='Copie impossible : sélectionnez l\'adresse ci-dessus.'}});
+}
+</script>
+</body>
+</html>
