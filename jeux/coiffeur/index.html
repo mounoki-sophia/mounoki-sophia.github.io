@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Site conçu par Sophia Mounoki – github.com/mounoki-sophia -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Tondeuse (démo) – Coiffeur barbier</title>
+<meta name="description" content="Site de démonstration d'un salon de coiffure fictif, conçu par Sophia Mounoki.">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icônes réutilisées -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="i-ciseaux" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="36" r="6"/><circle cx="12" cy="12" r="6"/><path d="M16.5 15.5 42 38M16.5 32.5 42 10"/></g></symbol>
+  <symbol id="i-rasoir" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 20h26l6-6v12l-6-6"/><path d="M6 20v6h22"/><path d="M28 26l10 14"/></g></symbol>
+  <symbol id="i-tondeuse" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="14" width="16" height="30" rx="5"/><path d="M14 6h20v8H14zM18 6V3M22 6V3M26 6V3M30 6V3"/><circle cx="24" cy="26" r="3"/></g></symbol>
+  <symbol id="i-porte" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M10 42V8h22v34M6 42h36M26 26v2"/><path d="M32 12l8 3v27"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="36" height="32" rx="3"/><path d="M6 18h36M16 6v8M32 6v8M15 27h4M22 27h4M29 27h4M15 34h4M22 34h4"/></g></symbol>
+  <symbol id="i-enfant" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="24" cy="14" r="7"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14"/></g></symbol>
+  <symbol id="i-note" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M24 5l5.6 11.8 12.9 1.6-9.5 8.9 2.5 12.8L24 33.8 12.5 40.1 15 27.3 5.5 18.4l12.9-1.6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <!-- Grande illustration : fauteuil de barbier -->
+  <symbol id="i-fauteuil" viewBox="0 0 320 360"><g fill="none" stroke="#F3F5F7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="92" y="20" width="136" height="150" rx="28" fill="#14182B"/>
+    <path d="M118 52h84M118 80h84M118 108h84M118 136h84" stroke-opacity=".35"/>
+    <rect x="70" y="170" width="180" height="46" rx="16" fill="#E8A33D" stroke="#14182B"/>
+    <path d="M70 186H40c-10 0-14-8-10-16l8-14M250 186h30c10 0 14-8 10-16l-8-14"/>
+    <path d="M110 216l-14 52M210 216l14 52" />
+    <rect x="96" y="268" width="128" height="14" rx="7" fill="#14182B"/>
+    <path d="M160 282v34"/>
+    <ellipse cx="160" cy="330" rx="86" ry="16" fill="#14182B"/>
+    <path d="M128 296h-28l-8 14M192 296h28l8 14"/>
+  </g></symbol>
+</svg>
+
+<div class="demo-bandeau">Site de démonstration · salon fictif · conçu par Sophia Mounoki</div>
+<div class="bandeau">
+  <div class="wrap">
+    <span class="etat-mini" id="etat-mini">Du lundi au samedi, 10h–13h et 14h–19h</span>
+    <span class="adresse">Salon fictif · Dijon · <a href="#/contact">Nous contacter</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#/accueil" aria-label="Studio Tondeuse, accueil">
+      <img src="img/logo.png" alt="Studio Tondeuse">
+    </a>
+    <nav class="principale" id="nav" aria-label="Navigation principale">
+      <a href="#/accueil">Accueil</a>
+      <a href="#/prestations">Prestations</a>
+      <a href="#/avis">Avis</a>
+      <a href="#/galerie">Galerie</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <a class="btn btn-safran btn-reserver" href="#/reservation">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ ACCUEIL ============ -->
+<section class="page" data-page="accueil">
+  <div class="wrap">
+    <div class="hero">
+      <div class="texte">
+        <h1>Studio<span>Tondeuse</span></h1>
+        <p>Salon de coiffure pour hommes, femmes et enfants à Dijon. Coupe dès 13 €. Réservez en ligne ou passez sans rendez-vous.</p>
+        <div class="actions">
+          <a class="btn btn-safran" href="#/reservation">Réserver un créneau</a>
+          <a class="btn btn-contour" href="#/prestations">Voir les tarifs</a>
+        </div>
+      </div>
+      <div class="visuel" role="img" aria-label="Illustration : dégradé vu de dos">
+        <div class="enseigne" id="enseigne">
+          <div class="etat"><span class="lampe" aria-hidden="true"></span><span class="etat-txt">Horaires</span></div>
+          <p class="etat-det">Lundi au samedi, 10h–13h et 14h–19h</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="atouts">
+    <div class="wrap">
+      <div class="atout"><svg viewBox="0 0 48 48"><use href="#i-porte"/></svg><div><b>Avec ou sans rendez-vous</b><span>Passez quand vous voulez</span></div></div>
+      <div class="atout"><svg viewBox="0 0 48 48"><use href="#i-cal"/></svg><div><b>Ouvert 6 jours sur 7</b><span>Du lundi au samedi</span></div></div>
+      <div class="atout"><svg viewBox="0 0 48 48"><use href="#i-note"/></svg><div><b>4,8 / 5</b><span>Avis d'exemple</span></div></div>
+      <div class="atout"><svg viewBox="0 0 48 48"><use href="#i-enfant"/></svg><div><b>Toute la famille</b><span>Hommes, femmes et enfants</span></div></div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="wrap">
+      <h2>Le savoir-faire de la maison</h2>
+      <p class="chapo">Trois spécialités qui font revenir nos clients.</p>
+      <div class="phares">
+        <article class="phare">
+          <div class="haut photo-carte"><img loading="lazy" src="img/degrade3.jpg" alt="Dégradé avec trait"></div>
+          <div class="corps"><h3>Dégradés</h3><p>Américain, taper, fondu à blanc : des transitions nettes, faites à la tondeuse et finies aux ciseaux.</p><a class="lien" href="#/prestations">Voir les tarifs</a></div>
+        </article>
+        <article class="phare">
+          <div class="haut"><svg viewBox="0 0 48 48"><use href="#i-rasoir"/></svg></div>
+          <div class="corps"><h3>Barbe &amp; rasage</h3><p>Taille de barbe, contours au rasoir, rasage du crâne et coloration de barbe.</p><a class="lien" href="#/prestations">Voir les tarifs</a></div>
+        </article>
+        <article class="phare">
+          <div class="haut photo-carte"><img loading="lazy" src="img/couleur2.jpg" alt="Carré avec reflets cuivrés"></div>
+          <div class="corps"><h3>Femmes &amp; soins</h3><p>Coupes, couleurs, défrisage, lissage brésilien, brushing et soin du visage.</p><a class="lien" href="#/prestations">Voir les tarifs</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="bande-avis">
+    <div class="wrap">
+      <div>
+        <div class="note-geante">4,8</div>
+        <div class="etoiles" aria-label="5 étoiles"><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg></div>
+        <div class="sous">Avis d'exemple pour la démo</div>
+      </div>
+      <div>
+        <blockquote class="citation">« Dégradé propre et rapide, je ressors toujours satisfait. »<footer>Karim, client (exemple)</footer></blockquote>
+        <a class="btn btn-safran" href="#/avis">Lire les avis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="wrap salon">
+      <div class="cadre" role="img" aria-label="Illustration : l'accueil et les bacs à shampoing"></div>
+      <div>
+        <h2>Bienvenue au Studio</h2>
+        <p class="chapo">Un salon de quartier pour hommes, femmes et enfants, où l'on prend le temps de bien faire, avec ou sans rendez-vous.</p>
+        <ul>
+          <li>Coupe sur cheveux secs ou après shampoing</li>
+          <li>Coiffeur visagiste : on vous conseille la coupe adaptée à votre visage</li>
+          <li>Cheveux lisses, bouclés et afro, défrisage et lissage brésilien</li>
+        </ul>
+        <a class="btn btn-cobalt" href="#/contact">Venir au salon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESTATIONS ============ -->
+<section class="page" data-page="prestations">
+  <div class="entete-page"><div class="wrap"><h1>Prestations</h1><p class="chapo">Choisissez votre prestation et réservez en un clic.</p></div></div>
+  <div class="bloc"><div class="wrap">
+    <div class="onglets" role="tablist" id="onglets">
+      <button class="onglet" role="tab" aria-selected="true" data-cat="tout">Tout</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cat="coupe">Coupes</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cat="barbe">Barbe</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cat="soin">Soins</button>
+    </div>
+    <div class="carte-presta" id="carte-presta"></div>
+    <p class="avertir">Tarifs fictifs, pour la démonstration.</p>
+  </div></div>
+</section>
+
+<!-- ============ RÉSERVATION ============ -->
+<section class="page" data-page="reservation">
+  <div class="entete-page"><div class="wrap"><h1>Réserver</h1><p class="chapo">Dans le vrai site, le visiteur choisit un créneau libre dans l'agenda du salon et reçoit la confirmation par e-mail.</p></div></div>
+  <div class="bloc"><div class="wrap">
+    <div class="resa">
+      <div>
+        <ol class="etapes"><li class="encours">Choisir un créneau</li><li>Indiquer la prestation</li><li>Recevoir la confirmation</li></ol>
+        <div class="agenda-cadre" id="agenda"></div>
+      </div>
+      <aside class="recap">
+        <h3>Bon à savoir</h3>
+        <dl>
+          <dt>Créneaux</dt><dd>30 min</dd>
+          <dt>Paiement</dt><dd>Au salon</dd>
+          <dt>Confirmation</dt><dd>Par e-mail</dd>
+        </dl>
+        <p>Dans le formulaire, précisez la prestation souhaitée : coupe, dégradé, barbe, coupe enfant…</p>
+        <p>Pour une formule longue (dégradé + barbe), réservez deux créneaux à la suite ou appelez le salon.</p>
+        <p>Sans rendez-vous, vous êtes aussi le bienvenu aux heures d'ouverture.</p>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="page" data-page="avis">
+  <div class="entete-page"><div class="wrap"><h1>Avis clients</h1><p class="chapo">Ce que disent nos clients.</p></div></div>
+  <div class="bloc"><div class="wrap">
+    <div class="resume-avis">
+      <div><div class="note-geante">4,8</div>
+        <div class="etoiles" aria-label="5 étoiles"><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg><svg viewBox="0 0 24 24"><use href="#i-etoile"/></svg></div>
+        <div style="color:var(--gris)">Avis d'exemple</div></div>
+      <div>
+        <p style="margin-top:0">Sur un vrai site, cette page reprend les avis Google du salon, avec un lien vers la fiche complète.</p>
+      </div>
+    </div>
+    <div class="liste-avis" id="liste-avis"></div>
+    <p class="avertir">Avis fictifs, écrits pour la démonstration.</p>
+  </div></div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="page" data-page="galerie">
+  <div class="entete-page"><div class="wrap"><h1>Galerie</h1><p class="chapo">Le salon et nos réalisations, en illustrations.</p></div></div>
+  <div class="bloc"><div class="wrap">
+    <div class="galerie">
+      <figure class="photo l"><img loading="lazy" src="img/salon1.jpg" alt="Accueil et bacs à shampoing"><figcaption>L'accueil et les bacs</figcaption></figure>
+      <figure class="photo h"><img loading="lazy" src="img/degrade2.jpg" alt="Dégradé bas vu de dos"><figcaption>Dégradé bas</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="img/hero.jpg" alt="Dégradé à blanc vu de dos"><figcaption>Dégradé à blanc</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="img/degrade3.jpg" alt="Dégradé avec trait tracé à la tondeuse"><figcaption>Dégradé avec trait</figcaption></figure>
+      <figure class="photo large"><img loading="lazy" src="img/salon2.jpg" alt="Postes de coiffage et coin enfants"><figcaption>Les postes de coiffage et le coin enfants</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="img/couleur1.jpg" alt="Coupe courte avec mèches cuivrées"><figcaption>Mèches cuivrées</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="img/couleur2.jpg" alt="Carré avec reflets cuivrés"><figcaption>Carré et reflets cuivrés</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" data-page="contact">
+  <div class="entete-page"><div class="wrap"><h1>Contact</h1><p class="chapo">Passez nous voir, appelez ou réservez en ligne.</p></div></div>
+  <div class="bloc"><div class="wrap contact">
+    <div class="infos">
+      <dl>
+        <dt>Adresse</dt><dd>Adresse fictive<br>21000 Dijon</dd>
+        <dt>Téléphone</dt><dd>Non communiqué (démo)</dd>
+        <dt>E-mail</dt><dd>contact@example.com</dd>
+        <dt>Horaires</dt>
+        <dd><table class="horaires"><caption class="sr">Horaires d'ouverture</caption><tbody id="t-horaires"></tbody></table></dd>
+      </dl>
+      <div class="actions-contact">
+        <a class="btn btn-safran" href="#/reservation">Réserver</a>
+      </div>
+    </div>
+    <div class="carte plan" role="img" aria-label="Plan d'accès illustré"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#E9EDF2"/><g stroke="#fff" stroke-width="18" stroke-linecap="round"><path d="M-10 90 H410M-10 210 H410M120 -10 V310M290 -10 V310M-10 300 L410 20"/></g><g fill="#D2DAE4"><rect x="140" y="110" width="130" height="80" rx="8"/><rect x="10" y="10" width="95" height="65" rx="8"/><rect x="305" y="225" width="85" height="65" rx="8"/></g><circle cx="205" cy="150" r="34" fill="#C8323C" opacity=".15"/><path d="M205 120c-13 0-22 10-22 22 0 17 22 36 22 36s22-19 22-36c0-12-9-22-22-22z" fill="#C8323C"/><circle cx="205" cy="142" r="8" fill="#fff"/><text x="205" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#1F3A5F">Plan illustré (démo)</text></svg></div>
+  </div></div>
+</section>
+
+<!-- Appel à l'action commun -->
+<div class="cta azulejo" id="cta">
+  <div class="wrap">
+    <div class="carton">
+      <h2>Une coupe cette semaine ?</h2>
+      <p>Réservez votre créneau en ligne, ou passez directement au salon.</p>
+      <a class="btn btn-safran" href="#/reservation">Réserver maintenant</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="colonnes">
+      <div>
+        <a class="logo" href="#/accueil"><img loading="lazy" src="img/logo.png" alt="Studio Tondeuse"></a>
+        <p class="pied-intro">Salon de coiffure pour hommes, femmes et enfants à Dijon, avec ou sans rendez-vous.</p>
+      </div>
+      <div><h3>Le salon</h3><ul><li><a href="#/prestations">Prestations &amp; tarifs</a></li><li><a href="#/avis">Avis clients</a></li><li><a href="#/galerie">Galerie</a></li><li><a href="#/reservation">Réservation</a></li></ul></div>
+      <div><h3>Nous trouver</h3><ul><li>Adresse fictive</li><li>21000 Dijon</li><li>contact@example.com</li></ul></div>
+      <div><h3>Horaires</h3><ul><li>Lundi – samedi</li><li>10h – 13h</li><li>14h – 19h</li><li>Dimanche : fermé</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="annee"></span> Studio Tondeuse · Salon fictif, site de démonstration</span>
+      <span class="signature"><span class="monogramme">SM</span><span>Site conçu par <a href="https://github.com/mounoki-sophia" target="_blank" rel="noopener">Sophia Mounoki</a></span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="appel-mobile">
+  <a class="btn btn-contour" href="#/contact">Contact</a>
+  <a class="btn btn-safran" href="#/reservation">Réserver</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
