@@ -1,0 +1,88 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(#fff,rgb(230, 122, 59));
+}
+h1{
+    text-align: center;
+    padding: 10px;
+}
+.lk{
+    
+}
+.logo img{
+    width: 150px;
+}
+.cat img{
+    width:40px; 
+    height:40px;
+}
+.retour a{
+    text-decoration: none;
+    color: black;
+    font-size: x-large;
+}
+.retour{
+    border: solid  rgb(214, 81, 24) ;
+    text-align: center;
+    border-radius: 30px;
+    width: 50px;
+    margin-left: 30px;
+}
+input{
+    margin: 05px;
+    width: 250px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: transparent;
+    text-align: center;
+    border: none;
+    border-left: 1px solid rgba(255,255,255, .3);
+    border-top: 1px solid rgba(255,255,255, .3);
+    border-bottom:1px solid rgba(255,255,255, .3) ;
+    
+}
+.form1{
+    background-color: rgba(74, 71, 71, 0.363);
+    border-radius: 20px;
+    margin-left: 450px;
+    margin-right: 450px;
+    text-align: center;
+}
+.lk{
+    width: 100px;
+    background-color: rgba(74, 71, 71, 0.514);
+}
+.retour a{
+    text-decoration: none;
+    color: black;
+    font-size: x-large;
+}
+.retours a{
+    text-decoration: none;
+    color: black;
+    font-size: x-large;
+}
+.retour{
+    border: solid  rgb(214, 81, 24) ;
+    text-align: center;
+    border-radius: 30px;
+   
+}
+.retours{
+    border: solid  rgb(214, 81, 24) ;
+    text-align: center;
+    border-radius: 30px;
+    position: relative;
+    left: 1050px;
+    
+}
+.ch{
+    display: flex;
+}

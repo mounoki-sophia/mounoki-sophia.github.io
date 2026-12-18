@@ -1,0 +1,97 @@
+/* Police Poppins incluse dans le projet (fonctionne sans Internet) */
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(../FONTS/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(../FONTS/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(../FONTS/poppins-latin-700-normal.woff2) format("woff2")}
+
+/* Ajouts communs à toutes les pages : panier, messages et affichage sur mobile */
+
+img, video { max-width: 100%; }
+body { overflow-x: hidden; }
+
+/* Compteur du panier */
+a.cat { position: relative; display: inline-block; }
+a.cat .compteur {
+    position: absolute; top: -6px; right: -10px;
+    min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+    background: rgb(214, 81, 24); color: #fff;
+    font-size: 12px; font-weight: bold; line-height: 20px; text-align: center;
+}
+
+/* Message en bas de l'écran (ajout au panier, commande) */
+.toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 50;
+    transform: translate(-50%, 20px); opacity: 0;
+    background: #111; color: #fff; padding: 12px 20px; border-radius: 30px;
+    transition: opacity .3s, transform .3s; pointer-events: none; max-width: 90vw; text-align: center;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* Messages des formulaires */
+.message { max-width: 420px; margin: 16px auto; padding: 12px 16px; border-radius: 10px; text-align: center; }
+.message:empty { display: none; }
+.message.erreur { background: #fde3d6; color: #8a2a00; }
+.message.succes { background: #def5e3; color: #1c5f2c; }
+.form1 { margin-left: auto; margin-right: auto; max-width: 420px; }
+
+/* Panier */
+.ptcat_pan .vide { padding: 30px 0; text-align: center; }
+.ptcat_pan .total td { font-weight: bold; padding-top: 16px; }
+
+/* Avis clients (avatars avec initiales) */
+.f .avatar {
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; margin: 30px auto; border-radius: 50%;
+    background: rgb(214, 81, 24); color: #fff; font-size: 22px; font-weight: bold;
+}
+.f small { display: block; margin-top: 8px; color: #777; }
+
+/* ---------- Tablettes et téléphones ---------- */
+@media (max-width: 900px) {
+    .a, div.a { flex-wrap: wrap; margin-right: 0; padding: 10px 16px; gap: 8px; }
+    .logo, div.logo { margin-left: 0; left: 0; }
+    .logo img { width: 110px; }
+    .gr, nav { flex-basis: 100%; text-align: left; order: 3; }
+    .gr ul li, nav ul li { margin-right: 16px; margin-bottom: 6px; }
+    .retours { left: 0; margin-left: 10px; }
+    .ch { gap: 10px; }
+
+    .AA { flex-direction: column; margin-right: 0; padding: 0 16px 30px; }
+    .ac { margin-left: 0; }
+    .ac h1 { font-size: 32px; }
+    .ac p br { display: none; }
+    .ab { margin-left: 0; }
+
+    .b { flex-wrap: wrap; justify-content: center; margin-left: 0; }
+    .b img { width: 100%; max-width: 300px; height: auto; margin: 10px; }
+
+    .c { flex-wrap: wrap; justify-content: center; margin-left: 8px; margin-right: 8px; }
+    .c a { width: 46%; }
+    .cc img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+
+    .d, .e { flex-direction: column; padding: 20px 16px; }
+    .db { padding-top: 10px; }
+    .button { margin-left: 0; }
+    .ee { padding: 10px 0; }
+    .ee div video { width: 100%; height: auto; }
+    .E { margin-top: 20px; }
+
+    .F { flex-direction: column; align-items: center; padding: 10px 16px; }
+    .f { width: 100%; max-width: 400px; height: auto; padding: 30px 20px; margin: 10px 0; }
+
+    .ps { flex-wrap: wrap; margin-left: 0; justify-content: center; }
+
+    .ab, .ptcat .ab { flex-direction: column; margin-left: 0; padding: 0 16px; }
+    .I img { width: 100%; height: auto; }
+    .i { margin-left: 0; margin-top: 20px; }
+
+    .ptcat_pan { padding: 0 10px; overflow-x: auto; }
+    div.crt img { width: 70px; height: auto; }
+
+    .FT { flex-direction: column; }
+    .f2 { margin: 20px 0; }
+    .f2 img { margin-left: 0; }
+    hr { margin-left: 0; margin-right: 0; }
+
+    .form1 { padding: 0 16px; }
+    input { max-width: 100%; }
+}

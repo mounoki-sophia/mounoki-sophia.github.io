@@ -1,0 +1,277 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+}
+.logo{
+    margin-left: 40px;
+}
+.logo img{
+    width: 150px;
+}
+.cat img{
+    width:40px; 
+    height:40px;
+}
+.gr{
+    flex: 1;
+    text-align: right;
+   
+}
+.gr ul{
+    display: inline-block;
+    list-style-type: none;
+    
+}
+.gr ul li{
+    display: inline-block;
+    margin-right: 70px;
+   
+}
+.gr ul li a{
+    text-decoration: none;
+    color: black;
+}
+.f img{
+    width:60px ;
+    height:70px ;
+}
+.Fa div img{
+    width:200px ;
+    height:120px ;
+}
+.fi1 img{
+    width:160px ;
+    height:60px ;
+}
+.fi2 img{
+    width:160px ;
+    height:60px ;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+
+}
+.a{
+    display: flex;
+    align-items: center;
+    
+    margin-right: 140px;
+}
+nav{
+    flex: 1;
+    text-align: right;
+   
+}
+.b{
+    display:flex;
+    margin-left: 100px;
+    margin-top: 30px;
+}
+.b div a{
+    margin: 15px;
+    text-decoration: none;
+    color: rgb(59, 56, 56);
+}
+.b div {
+    background-color: rgb(214, 81, 24);
+    border-radius: 20px;
+    margin: 20px;
+    padding: 10px;
+}
+.ba{
+    background-color: black;
+}
+nav ul{
+    display: inline-block;
+    list-style-type: none;
+    
+}
+nav ul li{
+    display: inline-block;
+    margin-right: 70px;
+   
+}
+nav ul li a{
+    text-decoration: none;
+    color: black;
+}
+.ww{
+    background-color: transparent;
+
+}
+.bb{
+    text-align: center;
+}
+h3{
+    margin-top: 27px;
+}
+.retour a{
+    text-decoration: none;
+    color: black;
+    font-size: x-large;
+}
+.retours a{
+    text-decoration: none;
+    color: black;
+    font-size: x-large;
+}
+.retour{
+    border: solid  rgb(214, 81, 24) ;
+    text-align: center;
+    border-radius: 30px;
+   
+}
+.retours{
+    border: solid  rgb(214, 81, 24) ;
+    text-align: center;
+    border-radius: 30px;
+    position: relative;
+    left: 1050px;
+    
+}
+.b{
+    display: flex;  
+    margin-left: 95px;
+}
+.b img{
+    margin-right:30px ;
+    margin-left: 30px;
+    margin-top: 30px;
+}
+.bb{
+    text-align: center;
+}
+.c{
+    display: flex;  
+    justify-content: space-around;
+    padding-top: 50px;
+    margin-left:50px ;
+    margin-right:50px ;
+}
+.c a{
+    text-decoration: none;
+    color: black;
+}
+.cc{
+    padding: 10px;
+}
+.cc img{
+    width: 200px;
+    height: 300px;
+    box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 1);
+}
+.ps{
+    display: flex;
+    margin-left: 90px;
+}
+.ps div{
+    background-color:rgb(214, 81, 24) ;
+    border-radius: 20px;
+    margin: 7px;
+    padding: 10px;
+}
+.ps a{
+    text-decoration: none;
+    color: black;
+    font-size: medium;
+}
+.F{
+    display: flex;
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 30px;
+    margin-bottom: 20px;
+}
+.f{
+    text-align: center;
+    box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 1);
+    height: 400px;
+    width: 400px;
+    margin:20px ;
+    padding-top: 50px;
+    padding-left: 40px;
+    padding-right: 40px;
+
+}
+.f img{
+    border-radius: 40px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.Fc{
+    text-align: center;
+    
+}
+.Fc a{
+    text-decoration: none;
+    background-color: rgb(214, 81, 24);
+    color: black;
+    border-radius: 20px;
+    padding: 10px;  
+}
+.Fa{
+    display: flex;
+    margin-left: 130px;
+    margin-top: 50px;
+}
+.FT{
+    display: flex;
+}
+.ft{
+    padding-left:40px ;
+    padding-right:40px ;
+    background-color: black;
+    color: #9b9494;
+}
+.ff1{
+    display: flex;
+}
+.f3{
+    margin-top: 40px;
+}
+.f4{
+    margin-top: 40px;
+}
+.f4 ul li a{
+    text-decoration: none;
+    color: #9b9494;
+}
+.f4 ul li{
+    list-style-type: none;
+
+}
+.f3 li{
+    list-style-type: none;
+}
+.fp{
+    font-size: small;
+}
+.f2{
+    margin-left:40px ;
+    margin-right:40px ;
+}
+.f2 img{
+    margin-left: 160px;
+}
+hr{
+    margin-left:60px ;
+    margin-right: 60px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+.fi2{
+    margin-left: 10px;
+}
+.f1{
+    margin-top: 40px;
+}
+.fz{
+    text-align: center;
+    
+}
+.ch{
+    display: flex;
+}
