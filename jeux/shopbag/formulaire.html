@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Bag · Créer un compte</title>
+        <link rel="stylesheet" href="CSS/formulaire.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+    <div class="logo">
+        <img src="MEDIA/logo(4).png" alt="" >
+        <div class="ch">
+            <div class="retour"><a href="basket.html">&#11063;</a></div> 
+            <div class="retours"><a href="connect.html">&#10512;</a></div> 
+        </div>
+    </div>
+<form  class="form1"  id="insc">
+    <h1>Crée ton compte</h1>
+    <div class="for">
+        <input type="text" name="nom" id="nom" placeholder="Nom"><br>
+        <input type="email" name="email" id="mail" placeholder="E-mail">
+        <input type="tel" name="tel" id="tel" placeholder="Num de telephone">
+        <div>
+            <input type="date" id="date" >
+            <select name="genre" id="genre">
+                <option value="">Homme</option>
+                <option value="">Femme</option>
+            </select>
+        </div>
+        <input type="password" name="mdp" id="mdp1" placeholder="Mots de passe"><br>
+        <input type="password" name="mdp" id="mdp2" placeholder="Confirmer Mots de passe">
+    </div>
+    <div>
+        <input class="lk" type="submit" value="Valider" id="val" >
+        <input class="lk" type="reset" value="Effacer" id="eff" >
+    </div>
+</form>
+<div id="erreur" aria-live="polite"></div>
+<script src="JAVASCRIPT/form.js"></script> 
+<script src="JAVASCRIPT/panier.js"></script>
+</body>
+</html>
